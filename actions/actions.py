@@ -6,6 +6,7 @@ import re
 import requests
 
 from rasa_sdk import Action, Tracker
+from rasa_sdk.events import SlotSet
 from rasa_sdk.forms import FormValidationAction
 from rasa_sdk.executor import CollectingDispatcher
 
@@ -122,11 +123,28 @@ class ValidateTripPlanningForm(FormValidationAction):
 
 
 class ActionResetTrip(Action):
+    """Clear every trip slot before activating a new planning form.
+
+    SlotSet events are used instead of raw event dictionaries so Rasa's
+    tracker applies the reset consistently across CLI, REST and Streamlit.
+    requested_slot is also cleared because it is maintained by the form loop.
+    """
+
     def name(self) -> Text:
         return "action_reset_trip"
 
     def run(self, dispatcher, tracker, domain) -> List[Dict[Text, Any]]:
-        return [{"event": "slot", "name": slot, "value": None} for slot in ("departure_location", "destination", "start_date", "end_date", "trip_duration", "budget", "sustainability_level")]
+        slot_names = (
+            "departure_location",
+            "destination",
+            "start_date",
+            "end_date",
+            "trip_duration",
+            "budget",
+            "sustainability_level",
+            "requested_slot",
+        )
+        return [SlotSet(slot_name, None) for slot_name in slot_names]
 
 
 class ActionSearchFlights(Action):
