@@ -120,3 +120,10 @@ stories:
       - action: utter_form_help
       - action: trip_planning_form
       - active_loop: trip_planning_form
+
+  - story: Phase 5 fallback outside form
+    steps:
+      - user: |
+          tell me something completely unrelated
+        intent: nlu_fallback
+      - action: action_phase5_fallback
