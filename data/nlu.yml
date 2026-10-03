@@ -31,6 +31,11 @@ nlu:
       - plan a trip for me
       - I want to travel
       - help me organise my journey
+      - I want to book a trip
+      - help me book a trip
+      - I want to arrange a trip
+      - start a new trip
+      - start planning a new trip
 
   - intent: provide_destination
     examples: |
