@@ -150,14 +150,35 @@ class ActionSearchFlights(Action):
         source = data.get("source", "unknown")
 
         if not results:
-            dispatcher.utter_message(
-                text=(
-                    f"I couldn't find flight options for "
-                    f"{departure} to {destination} "
-                    f"on {parsed_date} within a budget of "
-                    f"€{budget_value:.2f}."
-                )
+
+            provider_count = data.get(
+                "total_provider_results",
+                0,
             )
+
+            if provider_count > 0:
+
+                dispatcher.utter_message(
+                    text=(
+                        f"I found {provider_count} flight option(s) "
+                        f"from {departure} to {destination}, "
+                        f"but none were within your budget of "
+                        f"€{budget_value:.2f}.\n\n"
+                        "You could increase the budget or try "
+                        "another travel date."
+                    )
+                )
+
+            else:
+
+                dispatcher.utter_message(
+                    text=(
+                        f"I couldn't find flight options from "
+                        f"{departure} to {destination} "
+                        f"on {parsed_date}."
+                    )
+                )
+
             return []
 
         # Show first 5 results in conversational interface
