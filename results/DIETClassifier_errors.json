@@ -1,0 +1,26 @@
+[
+  {
+    "text": "I will return on 24 October 2026",
+    "entities": [
+      {
+        "start": 17,
+        "end": 32,
+        "value": "24 October 2026",
+        "entity": "end_date"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "start_date",
+        "start": 17,
+        "end": 32,
+        "confidence_entity": 0.607072651386261,
+        "value": "24 October 2026",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  }
+]
