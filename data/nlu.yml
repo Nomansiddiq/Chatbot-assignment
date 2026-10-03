@@ -1,0 +1,204 @@
+version: "3.1"
+
+nlu:
+  - intent: greet
+    examples: |
+      - hello
+      - hi
+      - hey
+      - good morning
+      - good afternoon
+      - good evening
+      - hi there
+      - hello there
+
+  - intent: goodbye
+    examples: |
+      - goodbye
+      - bye
+      - see you
+      - see you later
+      - thanks bye
+      - I am done
+
+  - intent: plan_trip
+    examples: |
+      - I want to plan a trip
+      - help me plan a trip
+      - I want to plan a sustainable trip
+      - can you help me plan my holiday
+      - I need help planning a trip
+      - plan a trip for me
+      - I want to travel
+      - help me organise my journey
+
+  - intent: provide_destination
+    examples: |
+      - I want to go to [Amsterdam](destination)
+      - I want to visit [Berlin](destination)
+      - I am travelling to [Paris](destination)
+      - my destination is [Prague](destination)
+      - I want to travel to [Rome](destination)
+      - I would like to visit [Vienna](destination)
+      - take me to [Barcelona](destination)
+
+  - intent: provide_departure
+    examples: |
+      - I am leaving from [Berlin](departure_location)
+      - I will travel from [Munich](departure_location)
+      - my departure is [Hamburg](departure_location)
+      - I am starting in [Berlin](departure_location)
+      - I will depart from [Frankfurt](departure_location)
+      - travelling from [Cologne](departure_location)
+
+  - intent: provide_dates
+    examples: |
+      - I want to travel on [15 October](start_date)
+      - I am travelling from [10 October](start_date) to [15 October](end_date)
+      - my trip starts on [1 November](start_date)
+      - I will leave on [20 December](start_date)
+      - I want to travel next month
+      - I want to stay for four days
+      - I am going for [3 days](trip_duration)
+
+  - intent: provide_budget
+    examples: |
+      - my budget is [500 euros](budget)
+      - I can spend [300 euros](budget)
+      - I have a budget of [1000 euros](budget)
+      - my budget is [500](budget)
+      - I want to spend less than [400 euros](budget)
+      - I have [700 euros](budget) for the trip
+
+  - intent: provide_sustainability_preference
+    examples: |
+      - I want a [high](sustainability_level) sustainability option
+      - sustainability is very important to me
+      - I prefer [eco friendly](sustainability_level) travel
+      - I want the most sustainable option
+      - I have a [medium](sustainability_level) sustainability preference
+      - sustainability is not very important
+      - I prefer [low](sustainability_level) environmental impact
+
+  - intent: ask_transport
+    examples: |
+      - what transport options do I have
+      - how can I get there
+      - show me transport options
+      - what is the most sustainable way to travel
+      - can I travel by train
+      - are there buses available
+      - tell me about transport
+      - I want to book a flight
+      - Can you find flights for me?
+      - What flights are available?
+      - I need a flight
+      - Can you help me find a flight?
+      - What transport options are available?
+      - How can I travel there?
+      - What is the best way to get there?
+      - Can I take a train?
+      - Are there trains available?
+      - Can I travel by bus?
+      - What are my travel options?
+
+  - intent: ask_hotel
+    examples: |
+      - where can I stay
+      - show me hotels
+      - find accommodation
+      - I need a hotel
+      - what sustainable hotels are available
+      - recommend eco friendly accommodation
+
+  - intent: ask_carbon
+    examples: |
+      - how much carbon will this trip produce
+      - calculate my carbon emissions
+      - what is the carbon footprint
+      - how much CO2 will I produce
+      - show me the emissions
+      - calculate the environmental impact
+
+  - intent: ask_activities
+    examples: |
+      - what can I do there
+      - show me activities
+      - what activities are available
+      - recommend things to do
+      - suggest sustainable activities
+      - what can I visit
+
+  - intent: request_recommendation
+    examples: |
+      - what do you recommend
+      - recommend a trip for me
+      - which option should I consider
+      - show me the best options
+      - give me some recommendations
+      - what would you suggest
+      - find the most suitable option
+
+  - intent: request_human
+    examples: |
+      - I want to speak to a human
+      - can I talk to an agent
+      - connect me with a person
+      - I need human assistance
+      - I want to speak to someone
+      - transfer me to an advisor
+
+  - intent: affirm
+    examples: |
+      - yes
+      - yeah
+      - yes please
+      - that sounds good
+      - correct
+      - that's right
+      - sure
+      - absolutely
+      - definitely
+      - of course
+      - sure thing
+      - okay
+      - alright
+
+  - intent: deny
+    examples: |
+      - no
+      - no thanks
+      - not really
+      - I don't want that
+      - that's not correct
+      - no I don't
+      - not at all
+      - I disagree
+      - I don't think so
+      - incorrect
+      - that's not right
+
+  - intent: change_information
+    examples: |
+      - I want to change my destination
+      - change the dates
+      - I want to change my budget
+      - update my preferences
+      - change my departure location
+      - I entered the wrong information
+
+  - intent: help
+    examples: |
+      - help
+      - what can you do
+      - how can you help me
+      - what are your features
+      - what information do you need
+
+  - intent: out_of_scope
+    examples: |
+      - tell me a joke
+      - what is the weather
+      - who is the president
+      - help me with my homework
+      - what time is it

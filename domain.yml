@@ -1,0 +1,180 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - plan_trip
+  - provide_destination
+  - provide_departure
+  - provide_dates
+  - provide_budget
+  - provide_sustainability_preference
+  - ask_transport
+  - ask_hotel
+  - ask_carbon
+  - ask_activities
+  - request_recommendation
+  - request_human
+  - affirm
+  - deny
+  - change_information
+  - help
+  - out_of_scope
+
+entities:
+  - destination
+  - departure_location
+  - start_date
+  - end_date
+  - trip_duration
+  - budget
+  - sustainability_level
+
+slots:
+  destination:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_text
+        conditions:
+          - active_loop: trip_planning_form
+            requested_slot: destination
+
+  departure_location:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_text
+        conditions:
+          - active_loop: trip_planning_form
+            requested_slot: departure_location
+
+  start_date:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_text
+        conditions:
+          - active_loop: trip_planning_form
+            requested_slot: start_date
+
+  end_date:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_text
+        conditions:
+          - active_loop: trip_planning_form
+            requested_slot: end_date
+
+  trip_duration:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_text
+        conditions:
+          - active_loop: trip_planning_form
+            requested_slot: trip_duration
+
+  budget:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_text
+        conditions:
+          - active_loop: trip_planning_form
+            requested_slot: budget
+
+  sustainability_level:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_text
+        conditions:
+          - active_loop: trip_planning_form
+            requested_slot: sustainability_level
+
+responses:
+  utter_greet:
+    - text: "Hello! I'm EcoTravel Advisor. I can help you plan a more sustainable trip while considering your budget and preferences."
+
+  utter_ask_departure_location:
+    - text: "Where will you be travelling from?"
+
+  utter_ask_destination:
+    - text: "Where would you like to travel to?"
+
+  utter_ask_start_date:
+    - text: "When would you like your trip to start?"
+
+  utter_ask_end_date:
+    - text: "When will your trip end?"
+
+  utter_ask_trip_duration:
+    - text: "How many days will you be travelling?"
+
+  utter_ask_budget:
+    - text: "What is your approximate budget for the trip?"
+
+  utter_ask_sustainability_level:
+    - text: "How important is sustainability to you? You can choose low, medium, or high."
+
+  utter_trip_information_received:
+    - text: "Thanks. I have the information I need to start looking at sustainable travel options."
+
+  utter_transport:
+    - text: "I can compare available transport options based on factors such as price and estimated carbon emissions."
+
+  utter_hotel:
+    - text: "I can help you look for accommodation and consider sustainability preferences."
+
+  utter_carbon:
+    - text: "I can calculate an estimated carbon footprint for your travel options."
+
+  utter_activities:
+    - text: "I can suggest activities at your destination, including options that fit your sustainability preferences."
+
+  utter_recommendation:
+    - text: "I'll compare the available options using factors such as cost, estimated emissions, and your sustainability preference."
+
+  utter_human:
+    - text: "I'll help prepare your trip information so that a human advisor can assist you."
+
+  utter_affirm:
+    - text: "Great."
+
+  utter_deny:
+    - text: "No problem. We can change the information."
+
+  utter_change_information:
+    - text: "Sure. Which part of your trip information would you like to change?"
+
+  utter_help:
+    - text: "I can help you plan a trip, compare transport and accommodation options, estimate carbon emissions, and provide sustainable travel recommendations."
+
+  utter_goodbye:
+    - text: "Goodbye! I hope you have a great and sustainable journey."
+
+  utter_out_of_scope:
+    - text: "I'm designed to help with sustainable travel planning. Please ask me something related to your trip."
+
+  utter_default:
+    - text: "I'm sorry, I didn't quite understand that. Could you rephrase your travel request?"
+
+forms:
+  trip_planning_form:
+    required_slots:
+      - departure_location
+      - destination
+      - start_date
+      - end_date
+      - trip_duration
+      - budget
+      - sustainability_level
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
+
+actions:
+  - action_search_flights

@@ -1,0 +1,81 @@
+version: "3.1"
+
+rules:
+  - rule: Greet the user
+    steps:
+      - intent: greet
+      - action: utter_greet
+
+  - rule: Start trip planning
+    steps:
+      - intent: plan_trip
+      - action: trip_planning_form
+      - active_loop: trip_planning_form
+
+  - rule: Submit trip planning form
+    condition:
+      - active_loop: trip_planning_form
+    steps:
+      - action: trip_planning_form
+      - active_loop: null
+      - action: utter_trip_information_received
+
+  - rule: Say goodbye
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - rule: Search flights
+    steps:
+      - intent: ask_transport
+      - action: action_search_flights
+
+  - rule: Answer hotel question
+    steps:
+      - intent: ask_hotel
+      - action: utter_hotel
+
+  - rule: Answer carbon question
+    steps:
+      - intent: ask_carbon
+      - action: utter_carbon
+
+  - rule: Answer activities question
+    steps:
+      - intent: ask_activities
+      - action: utter_activities
+
+  - rule: Give recommendation
+    steps:
+      - intent: request_recommendation
+      - action: utter_recommendation
+
+  - rule: Human handover
+    steps:
+      - intent: request_human
+      - action: utter_human
+
+  - rule: Help
+    steps:
+      - intent: help
+      - action: utter_help
+
+  - rule: Handle affirmation
+    steps:
+      - intent: affirm
+      - action: utter_affirm
+
+  - rule: Handle denial
+    steps:
+      - intent: deny
+      - action: utter_deny
+
+  - rule: Change information
+    steps:
+      - intent: change_information
+      - action: utter_change_information
+
+  - rule: Handle out of scope
+    steps:
+      - intent: out_of_scope
+      - action: utter_out_of_scope

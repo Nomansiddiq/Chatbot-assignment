@@ -1,0 +1,16 @@
+version: "3.1"
+
+stories:
+  - story: greet test
+    steps:
+      - user: |
+          hello
+        intent: greet
+      - action: utter_greet
+
+  - story: trip planning test
+    steps:
+      - user: |
+          I want to plan a trip
+        intent: plan_trip
+      - action: trip_planning_form
