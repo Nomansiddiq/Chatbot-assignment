@@ -5,9 +5,3 @@ stories:
     steps:
       - intent: greet
       - action: utter_greet
-
-  - story: plan a trip
-    steps:
-      - intent: plan_trip
-      - action: trip_planning_form
-      - active_loop: trip_planning_form
