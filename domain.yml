@@ -178,3 +178,4 @@ session_config:
 
 actions:
   - action_search_flights
+  - action_human_handover

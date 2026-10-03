@@ -53,7 +53,7 @@ rules:
   - rule: Human handover
     steps:
       - intent: request_human
-      - action: utter_human
+      - action: action_human_handover
 
   - rule: Help
     steps:
