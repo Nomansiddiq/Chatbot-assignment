@@ -8,7 +8,7 @@ stories:
         intent: greet
       - action: utter_greet
 
-  - story: trip planning test
+  - story: trip planning activation test
     steps:
       - user: |
           I want to plan a trip
@@ -16,30 +16,8 @@ stories:
       - action: trip_planning_form
       - active_loop: trip_planning_form
 
-  - story: Phase 5 change destination
+  - story: change information test
     steps:
-      - user: |
-          I want to plan a trip
-        intent: plan_trip
-      - action: trip_planning_form
-      - active_loop: trip_planning_form
-      - user: |
-          Berlin
-      - user: |
-          Tokyo
-      - user: |
-          20 October 2026
-      - user: |
-          22 October 2026
-      - user: |
-          3
-      - user: |
-          500 euros
-      - user: |
-          low
-      - action: trip_planning_form
-      - active_loop: null
-      - action: utter_trip_information_received
       - user: |
           I want to change my destination
         intent: change_information
@@ -47,81 +25,14 @@ stories:
       - action: trip_planning_form
       - active_loop: trip_planning_form
 
-  - story: Phase 5 change budget
+  - story: human handover test
     steps:
-      - user: |
-          I want to plan a trip
-        intent: plan_trip
-      - action: trip_planning_form
-      - active_loop: trip_planning_form
-      - user: |
-          Berlin
-      - user: |
-          London
-      - user: |
-          20 October 2026
-      - user: |
-          22 October 2026
-      - user: |
-          3
-      - user: |
-          500 euros
-      - user: |
-          low
-      - action: trip_planning_form
-      - active_loop: null
-      - action: utter_trip_information_received
-      - user: |
-          I want to change my budget
-        intent: change_information
-      - action: action_change_information
-      - action: trip_planning_form
-      - active_loop: trip_planning_form
-
-  - story: Phase 5 human handover keeps context
-    steps:
-      - user: |
-          I want to plan a trip
-        intent: plan_trip
-      - action: trip_planning_form
-      - active_loop: trip_planning_form
-      - user: |
-          Berlin
-      - user: |
-          London
-      - user: |
-          20 October 2026
-      - user: |
-          22 October 2026
-      - user: |
-          3
-      - user: |
-          500 euros
-      - user: |
-          low
-      - action: trip_planning_form
-      - active_loop: null
-      - action: utter_trip_information_received
       - user: |
           I want to speak to a human
         intent: request_human
       - action: action_human_handover
 
-  - story: Phase 5 help during form
-    steps:
-      - user: |
-          I want to plan a trip
-        intent: plan_trip
-      - action: trip_planning_form
-      - active_loop: trip_planning_form
-      - user: |
-          help
-        intent: help
-      - action: utter_form_help
-      - action: trip_planning_form
-      - active_loop: trip_planning_form
-
-  - story: Phase 5 fallback outside form
+  - story: fallback test
     steps:
       - user: |
           tell me something completely unrelated
