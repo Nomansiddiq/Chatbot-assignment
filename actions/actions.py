@@ -17,15 +17,23 @@ class ValidateTripPlanningForm(FormValidationAction):
 
     @staticmethod
     def _is_empty(value: Any) -> bool:
-        return value is None or not str(value).strip()
+        """Treat all Rasa empty-slot representations as empty.
+
+        Depending on the extraction path/version, an unset slot can arrive as
+        None, an empty string, or an empty collection. Empty values must never
+        be passed to the normal value validators during form activation.
+        """
+        if value is None:
+            return True
+        if isinstance(value, (list, tuple, set, dict)) and not value:
+            return True
+        return not str(value).strip()
 
     @staticmethod
     def _parse_date(value: Any) -> Optional[datetime]:
-        if value is None:
+        if ValidateTripPlanningForm._is_empty(value):
             return None
         text = re.sub(r"(\d{1,2})(st|nd|rd|th)\b", r"\1", str(value).strip(), flags=re.I)
-        if not text:
-            return None
         for fmt in ("%d %B %Y", "%d %b %Y", "%B %d %Y", "%b %d %Y", "%d %B, %Y", "%d %b, %Y", "%Y-%m-%d", "%Y/%m/%d", "%d/%m/%Y", "%d-%m-%Y"):
             try:
                 return datetime.strptime(text, fmt)
@@ -35,7 +43,9 @@ class ValidateTripPlanningForm(FormValidationAction):
 
     @staticmethod
     def _parse_budget(value: Any) -> Optional[float]:
-        match = re.search(r"\d+(?:[.,]\d+)?", str(value or "").strip())
+        if ValidateTripPlanningForm._is_empty(value):
+            return None
+        match = re.search(r"\d+(?:[.,]\d+)?", str(value).strip())
         if not match:
             return None
         try:
@@ -46,7 +56,9 @@ class ValidateTripPlanningForm(FormValidationAction):
 
     @staticmethod
     def _parse_duration(value: Any) -> Optional[int]:
-        match = re.search(r"\d+", str(value or "").strip())
+        if ValidateTripPlanningForm._is_empty(value):
+            return None
+        match = re.search(r"\d+", str(value).strip())
         if not match:
             return None
         days = int(match.group(0))
@@ -57,7 +69,7 @@ class ValidateTripPlanningForm(FormValidationAction):
             return {"departure_location": None}
         value = str(slot_value).strip()
         destination = tracker.get_slot("destination")
-        if destination and value.casefold() == str(destination).strip().casefold():
+        if not self._is_empty(destination) and value.casefold() == str(destination).strip().casefold():
             dispatcher.utter_message(text="Your departure and destination cannot be the same. Please provide a different departure location.")
             return {"departure_location": None}
         return {"departure_location": value}
@@ -67,7 +79,7 @@ class ValidateTripPlanningForm(FormValidationAction):
             return {"destination": None}
         value = str(slot_value).strip()
         departure = tracker.get_slot("departure_location")
-        if departure and value.casefold() == str(departure).strip().casefold():
+        if not self._is_empty(departure) and value.casefold() == str(departure).strip().casefold():
             dispatcher.utter_message(text="Your departure and destination cannot be the same. Please provide a different destination.")
             return {"destination": None}
         return {"destination": value}
@@ -135,8 +147,6 @@ class ValidateTripPlanningForm(FormValidationAction):
 
 
 class ActionResetTrip(Action):
-    """Clear every trip slot before activating a new planning form."""
-
     def name(self) -> Text:
         return "action_reset_trip"
 
