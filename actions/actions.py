@@ -16,6 +16,10 @@ class ValidateTripPlanningForm(FormValidationAction):
         return "validate_trip_planning_form"
 
     @staticmethod
+    def _is_empty(value: Any) -> bool:
+        return value is None or not str(value).strip()
+
+    @staticmethod
     def _parse_date(value: Any) -> Optional[datetime]:
         if value is None:
             return None
@@ -49,10 +53,9 @@ class ValidateTripPlanningForm(FormValidationAction):
         return days if days > 0 else None
 
     def validate_departure_location(self, slot_value, dispatcher, tracker, domain):
-        value = str(slot_value).strip() if slot_value is not None else ""
-        if not value:
-            dispatcher.utter_message(text="Please provide your departure location.")
+        if self._is_empty(slot_value):
             return {"departure_location": None}
+        value = str(slot_value).strip()
         destination = tracker.get_slot("destination")
         if destination and value.casefold() == str(destination).strip().casefold():
             dispatcher.utter_message(text="Your departure and destination cannot be the same. Please provide a different departure location.")
@@ -60,10 +63,9 @@ class ValidateTripPlanningForm(FormValidationAction):
         return {"departure_location": value}
 
     def validate_destination(self, slot_value, dispatcher, tracker, domain):
-        value = str(slot_value).strip() if slot_value is not None else ""
-        if not value:
-            dispatcher.utter_message(text="Please provide your destination.")
+        if self._is_empty(slot_value):
             return {"destination": None}
+        value = str(slot_value).strip()
         departure = tracker.get_slot("departure_location")
         if departure and value.casefold() == str(departure).strip().casefold():
             dispatcher.utter_message(text="Your departure and destination cannot be the same. Please provide a different destination.")
@@ -71,6 +73,8 @@ class ValidateTripPlanningForm(FormValidationAction):
         return {"destination": value}
 
     def validate_start_date(self, slot_value, dispatcher, tracker, domain):
+        if self._is_empty(slot_value):
+            return {"start_date": None}
         parsed = self._parse_date(slot_value)
         if parsed is None:
             dispatcher.utter_message(text="Please provide a valid start date, for example 20 October 2026.")
@@ -82,6 +86,8 @@ class ValidateTripPlanningForm(FormValidationAction):
         return {"start_date": parsed.strftime("%Y-%m-%d")}
 
     def validate_end_date(self, slot_value, dispatcher, tracker, domain):
+        if self._is_empty(slot_value):
+            return {"end_date": None}
         parsed = self._parse_date(slot_value)
         if parsed is None:
             dispatcher.utter_message(text="Please provide a valid end date, for example 24 October 2026.")
@@ -93,6 +99,8 @@ class ValidateTripPlanningForm(FormValidationAction):
         return {"end_date": parsed.strftime("%Y-%m-%d")}
 
     def validate_trip_duration(self, slot_value, dispatcher, tracker, domain):
+        if self._is_empty(slot_value):
+            return {"trip_duration": None}
         days = self._parse_duration(slot_value)
         if days is None:
             dispatcher.utter_message(text="Please provide a positive whole number of travel days, for example 5.")
@@ -107,6 +115,8 @@ class ValidateTripPlanningForm(FormValidationAction):
         return {"trip_duration": str(days)}
 
     def validate_budget(self, slot_value, dispatcher, tracker, domain):
+        if self._is_empty(slot_value):
+            return {"budget": None}
         amount = self._parse_budget(slot_value)
         if amount is None:
             dispatcher.utter_message(text="Please provide a positive budget, for example €600 or 600 euros.")
@@ -114,6 +124,8 @@ class ValidateTripPlanningForm(FormValidationAction):
         return {"budget": f"{amount:.2f}"}
 
     def validate_sustainability_level(self, slot_value, dispatcher, tracker, domain):
+        if self._is_empty(slot_value):
+            return {"sustainability_level": None}
         value = str(slot_value).lower().strip()
         value = {"eco friendly": "high", "eco-friendly": "high", "most sustainable": "high", "very important": "high", "not very important": "low", "low environmental impact": "low"}.get(value, value)
         if value in {"low", "medium", "high"}:
@@ -123,27 +135,13 @@ class ValidateTripPlanningForm(FormValidationAction):
 
 
 class ActionResetTrip(Action):
-    """Clear every trip slot before activating a new planning form.
-
-    SlotSet events are used instead of raw event dictionaries so Rasa's
-    tracker applies the reset consistently across CLI, REST and Streamlit.
-    requested_slot is also cleared because it is maintained by the form loop.
-    """
+    """Clear every trip slot before activating a new planning form."""
 
     def name(self) -> Text:
         return "action_reset_trip"
 
     def run(self, dispatcher, tracker, domain) -> List[Dict[Text, Any]]:
-        slot_names = (
-            "departure_location",
-            "destination",
-            "start_date",
-            "end_date",
-            "trip_duration",
-            "budget",
-            "sustainability_level",
-            "requested_slot",
-        )
+        slot_names = ("departure_location", "destination", "start_date", "end_date", "trip_duration", "budget", "sustainability_level", "requested_slot")
         return [SlotSet(slot_name, None) for slot_name in slot_names]
 
 
