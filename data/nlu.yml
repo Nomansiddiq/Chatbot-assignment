@@ -121,6 +121,12 @@ nlu:
       - Are there trains available?
       - Can I travel by bus?
       - What are my travel options?
+      - find my trip options
+      - find my travel options
+      - search for my trip
+      - search flights for my trip
+      - go ahead and find my trip
+      - yes, find my trip
 
   - intent: ask_hotel
     examples: |
