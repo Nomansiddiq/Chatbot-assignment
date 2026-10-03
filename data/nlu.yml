@@ -201,11 +201,22 @@ nlu:
   - intent: change_information
     examples: |
       - I want to change my destination
+      - change my destination
+      - I need a different destination
       - change the dates
+      - I want to change my start date
+      - I want to change my end date
+      - change my travel dates
       - I want to change my budget
+      - increase my budget
+      - reduce my budget
       - update my preferences
+      - change my sustainability preference
       - change my departure location
+      - I want to change where I am travelling from
       - I entered the wrong information
+      - I need to correct my trip details
+      - I want to change something about my trip
 
   - intent: help
     examples: |
