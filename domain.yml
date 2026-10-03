@@ -121,11 +121,11 @@ responses:
     - text: "How important is sustainability to you? You can choose low, medium, or high."
       buttons:
         - title: "Low"
-          payload: '/provide_sustainability_preference{{"sustainability_level":"low"}}'
+          payload: "low"
         - title: "Medium"
-          payload: '/provide_sustainability_preference{{"sustainability_level":"medium"}}'
+          payload: "medium"
         - title: "High"
-          payload: '/provide_sustainability_preference{{"sustainability_level":"high"}}'
+          payload: "high"
 
   utter_trip_information_received:
     - text: "Thanks. I have the information I need to start looking at sustainable travel options."
@@ -137,11 +137,11 @@ responses:
     - text: "We're still planning your trip. Please answer the question I just asked, or choose an option below."
       buttons:
         - title: "Change information"
-          payload: "/change_information"
+          payload: "I want to change my trip information"
         - title: "Human advisor"
-          payload: "/request_human"
+          payload: "I want to speak to a human"
         - title: "Help"
-          payload: "/help"
+          payload: "help"
 
   utter_transport:
     - text: "I can compare available transport options based on factors such as price and estimated carbon emissions."
@@ -171,25 +171,25 @@ responses:
     - text: "Sure. Which part of your trip information would you like to change?"
       buttons:
         - title: "Departure"
-          payload: "/change_information"
+          payload: "I want to change my departure"
         - title: "Destination"
-          payload: "/change_information"
+          payload: "I want to change my destination"
         - title: "Dates"
-          payload: "/change_information"
+          payload: "I want to change my dates"
         - title: "Budget"
-          payload: "/change_information"
+          payload: "I want to change my budget"
         - title: "Sustainability"
-          payload: "/change_information"
+          payload: "I want to change my sustainability preference"
 
   utter_help:
     - text: "I can help you plan a trip, compare transport and accommodation options, estimate carbon emissions, and provide sustainable travel recommendations."
       buttons:
         - title: "Plan a trip"
-          payload: "/plan_trip"
+          payload: "I want to plan a trip"
         - title: "Transport"
-          payload: "/ask_transport"
+          payload: "I want to book a flight"
         - title: "Human advisor"
-          payload: "/request_human"
+          payload: "I want to speak to a human"
 
   utter_goodbye:
     - text: "Goodbye! I hope you have a great and sustainable journey."
@@ -204,13 +204,13 @@ responses:
     - text: "I didn't quite understand that. You can continue your trip, change trip information, ask about transport, or speak to a human advisor."
       buttons:
         - title: "Plan my trip"
-          payload: "/plan_trip"
+          payload: "I want to plan a trip"
         - title: "Change information"
-          payload: "/change_information"
+          payload: "I want to change my trip information"
         - title: "Transport"
-          payload: "/ask_transport"
+          payload: "I want to book a flight"
         - title: "Human advisor"
-          payload: "/request_human"
+          payload: "I want to speak to a human"
 
 forms:
   trip_planning_form:
