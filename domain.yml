@@ -200,10 +200,6 @@ forms:
       - budget
       - sustainability_level
 
-session_config:
-  session_expiration_time: 60
-  carry_over_slots_to_new_session: true
-
 actions:
   - action_reset_trip
   - action_search_flights
@@ -211,3 +207,7 @@ actions:
   - validate_trip_planning_form
   - action_change_information
   - action_phase5_fallback
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: false
