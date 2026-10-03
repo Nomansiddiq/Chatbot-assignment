@@ -1,4 +1,4 @@
-from typing import Text, Dict, Any, List
+from typing import Text, Dict, Any, List, Optional
 from datetime import datetime, timezone
 from pathlib import Path
 import json
@@ -15,6 +15,78 @@ class ValidateTripPlanningForm(FormValidationAction):
     def name(self) -> Text:
         return "validate_trip_planning_form"
 
+    @staticmethod
+    def _parse_date(value: Any) -> Optional[datetime]:
+        """Parse the date formats supported by the trip form."""
+        if value is None:
+            return None
+
+        text = str(value).strip()
+        if not text:
+            return None
+
+        # Accept ordinal dates such as 20th October 2026.
+        text = re.sub(r"(\d{1,2})(st|nd|rd|th)\b", r"\1", text, flags=re.I)
+
+        formats = (
+            "%d %B %Y",
+            "%d %b %Y",
+            "%B %d %Y",
+            "%b %d %Y",
+            "%d %B, %Y",
+            "%d %b, %Y",
+            "%Y-%m-%d",
+            "%Y/%m/%d",
+            "%d/%m/%Y",
+            "%d-%m-%Y",
+        )
+
+        for date_format in formats:
+            try:
+                return datetime.strptime(text, date_format)
+            except ValueError:
+                continue
+
+        return None
+
+    @staticmethod
+    def _parse_budget(value: Any) -> Optional[float]:
+        """Extract a positive numeric budget from text such as €600 or 600 euros."""
+        if value is None:
+            return None
+
+        text = str(value).strip()
+        if not text:
+            return None
+
+        match = re.search(r"\d+(?:[.,]\d+)?", text)
+        if not match:
+            return None
+
+        try:
+            amount = float(match.group(0).replace(",", "."))
+        except ValueError:
+            return None
+
+        return amount if amount > 0 else None
+
+    @staticmethod
+    def _parse_duration(value: Any) -> Optional[int]:
+        """Extract a positive whole number of travel days."""
+        if value is None:
+            return None
+
+        text = str(value).strip().lower()
+        if not text:
+            return None
+
+        match = re.search(r"\d+", text)
+        if not match:
+            return None
+
+        days = int(match.group(0))
+        return days if days > 0 else None
+
     def validate_departure_location(
         self,
         slot_value: Any,
@@ -22,14 +94,22 @@ class ValidateTripPlanningForm(FormValidationAction):
         tracker: Tracker,
         domain: Dict[Text, Any],
     ) -> Dict[Text, Any]:
+        value = str(slot_value).strip() if slot_value is not None else ""
 
-        if slot_value and str(slot_value).strip():
-            return {"departure_location": slot_value}
+        if not value:
+            dispatcher.utter_message(
+                text="Please provide your departure location."
+            )
+            return {"departure_location": None}
 
-        dispatcher.utter_message(
-            text="Please provide your departure location."
-        )
-        return {"departure_location": None}
+        destination = tracker.get_slot("destination")
+        if destination and value.casefold() == str(destination).strip().casefold():
+            dispatcher.utter_message(
+                text="Your departure and destination cannot be the same. Please provide a different departure location."
+            )
+            return {"departure_location": None}
+
+        return {"departure_location": value}
 
     def validate_destination(
         self,
@@ -38,14 +118,122 @@ class ValidateTripPlanningForm(FormValidationAction):
         tracker: Tracker,
         domain: Dict[Text, Any],
     ) -> Dict[Text, Any]:
+        value = str(slot_value).strip() if slot_value is not None else ""
 
-        if slot_value and str(slot_value).strip():
-            return {"destination": slot_value}
+        if not value:
+            dispatcher.utter_message(
+                text="Please provide your destination."
+            )
+            return {"destination": None}
 
-        dispatcher.utter_message(
-            text="Please provide your destination."
-        )
-        return {"destination": None}
+        departure = tracker.get_slot("departure_location")
+        if departure and value.casefold() == str(departure).strip().casefold():
+            dispatcher.utter_message(
+                text="Your departure and destination cannot be the same. Please provide a different destination."
+            )
+            return {"destination": None}
+
+        return {"destination": value}
+
+    def validate_start_date(
+        self,
+        slot_value: Any,
+        dispatcher: CollectingDispatcher,
+        tracker: Tracker,
+        domain: Dict[Text, Any],
+    ) -> Dict[Text, Any]:
+        parsed_start = self._parse_date(slot_value)
+
+        if parsed_start is None:
+            dispatcher.utter_message(
+                text="Please provide a valid start date, for example 20 October 2026."
+            )
+            return {"start_date": None}
+
+        end_date = tracker.get_slot("end_date")
+        parsed_end = self._parse_date(end_date)
+
+        if parsed_end and parsed_start > parsed_end:
+            dispatcher.utter_message(
+                text="The start date must be on or before the end date. Please provide a valid start date."
+            )
+            return {"start_date": None}
+
+        return {"start_date": parsed_start.strftime("%Y-%m-%d")}
+
+    def validate_end_date(
+        self,
+        slot_value: Any,
+        dispatcher: CollectingDispatcher,
+        tracker: Tracker,
+        domain: Dict[Text, Any],
+    ) -> Dict[Text, Any]:
+        parsed_end = self._parse_date(slot_value)
+
+        if parsed_end is None:
+            dispatcher.utter_message(
+                text="Please provide a valid end date, for example 24 October 2026."
+            )
+            return {"end_date": None}
+
+        start_date = tracker.get_slot("start_date")
+        parsed_start = self._parse_date(start_date)
+
+        if parsed_start and parsed_end < parsed_start:
+            dispatcher.utter_message(
+                text="The end date must be on or after the start date. Please provide a valid end date."
+            )
+            return {"end_date": None}
+
+        return {"end_date": parsed_end.strftime("%Y-%m-%d")}
+
+    def validate_trip_duration(
+        self,
+        slot_value: Any,
+        dispatcher: CollectingDispatcher,
+        tracker: Tracker,
+        domain: Dict[Text, Any],
+    ) -> Dict[Text, Any]:
+        days = self._parse_duration(slot_value)
+
+        if days is None:
+            dispatcher.utter_message(
+                text="Please provide a positive whole number of travel days, for example 5."
+            )
+            return {"trip_duration": None}
+
+        start_date = self._parse_date(tracker.get_slot("start_date"))
+        end_date = self._parse_date(tracker.get_slot("end_date"))
+
+        if start_date and end_date:
+            expected_days = (end_date.date() - start_date.date()).days + 1
+            if days != expected_days:
+                dispatcher.utter_message(
+                    text=(
+                        f"Based on your dates, the trip duration is {expected_days} day(s). "
+                        "Please provide the matching duration."
+                    )
+                )
+                return {"trip_duration": None}
+
+        return {"trip_duration": str(days)}
+
+    def validate_budget(
+        self,
+        slot_value: Any,
+        dispatcher: CollectingDispatcher,
+        tracker: Tracker,
+        domain: Dict[Text, Any],
+    ) -> Dict[Text, Any]:
+        amount = self._parse_budget(slot_value)
+
+        if amount is None:
+            dispatcher.utter_message(
+                text="Please provide a positive budget, for example €600 or 600 euros."
+            )
+            return {"budget": None}
+
+        return {"budget": f"{amount:.2f}"}
 
     def validate_sustainability_level(
         self,
@@ -54,8 +242,17 @@ class ValidateTripPlanningForm(FormValidationAction):
         tracker: Tracker,
         domain: Dict[Text, Any],
     ) -> Dict[Text, Any]:
-
         value = str(slot_value).lower().strip()
+
+        aliases = {
+            "eco friendly": "high",
+            "eco-friendly": "high",
+            "most sustainable": "high",
+            "very important": "high",
+            "not very important": "low",
+            "low environmental impact": "low",
+        }
+        value = aliases.get(value, value)
 
         if value in {"low", "medium", "high"}:
             return {"sustainability_level": value}
@@ -313,8 +510,6 @@ class ActionHumanHandover(Action):
             "conversation_context": self._conversation_context(tracker),
         }
 
-        # Save alongside the Rasa project. JSONL makes it easy to inspect
-        # multiple handovers without overwriting earlier requests.
         project_root = Path(__file__).resolve().parent.parent
         handover_file = project_root / "handover_requests.jsonl"
 
@@ -328,7 +523,6 @@ class ActionHumanHandover(Action):
                     + "\n"
                 )
         except OSError as exc:
-            # The conversation should still continue if local storage fails.
             dispatcher.utter_message(
                 text=(
                     "I can prepare the handover, but I could not save the "
