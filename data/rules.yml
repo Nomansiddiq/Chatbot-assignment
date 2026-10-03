@@ -12,6 +12,40 @@ rules:
       - action: trip_planning_form
       - active_loop: trip_planning_form
 
+  - rule: Repeat trip planning request during active form
+    condition:
+      - active_loop: trip_planning_form
+    steps:
+      - intent: plan_trip
+      - action: utter_form_already_active
+      - action: trip_planning_form
+      - active_loop: trip_planning_form
+
+  - rule: Help during active trip planning form
+    condition:
+      - active_loop: trip_planning_form
+    steps:
+      - intent: help
+      - action: utter_form_help
+      - action: trip_planning_form
+      - active_loop: trip_planning_form
+
+  - rule: Human handover during active trip planning form
+    condition:
+      - active_loop: trip_planning_form
+    steps:
+      - intent: request_human
+      - action: action_human_handover
+      - active_loop: null
+
+  - rule: Goodbye during active trip planning form
+    condition:
+      - active_loop: trip_planning_form
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye
+      - active_loop: null
+
   - rule: Submit trip planning form
     condition:
       - active_loop: trip_planning_form
