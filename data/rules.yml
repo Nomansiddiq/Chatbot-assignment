@@ -6,9 +6,10 @@ rules:
       - intent: greet
       - action: utter_greet
 
-  - rule: Start trip planning
+  - rule: Start a fresh trip plan
     steps:
       - intent: plan_trip
+      - action: action_reset_trip
       - action: trip_planning_form
       - active_loop: trip_planning_form
 
