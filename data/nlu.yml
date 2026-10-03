@@ -41,6 +41,9 @@ nlu:
       - I want to travel to [Rome](destination)
       - I would like to visit [Vienna](destination)
       - take me to [Barcelona](destination)
+      - I want to go to [London](destination)
+      - I want to visit [Tokyo](destination)
+      - my destination is [Munich](destination)
 
   - intent: provide_departure
     examples: |
@@ -50,16 +53,27 @@ nlu:
       - I am starting in [Berlin](departure_location)
       - I will depart from [Frankfurt](departure_location)
       - travelling from [Cologne](departure_location)
+      - I am flying from [Berlin](departure_location)
+      - leaving from [Paris](departure_location)
+      - starting my journey in [London](departure_location)
+      - my trip starts in [Tokyo](departure_location)
 
   - intent: provide_dates
     examples: |
-      - I want to travel on [15 October](start_date)
-      - I am travelling from [10 October](start_date) to [15 October](end_date)
-      - my trip starts on [1 November](start_date)
-      - I will leave on [20 December](start_date)
+      - I want to travel on [15 October 2026](start_date)
+      - I am travelling from [10 October 2026](start_date) to [15 October 2026](end_date)
+      - my trip starts on [1 November 2026](start_date)
+      - I will leave on [20 December 2026](start_date)
       - I want to travel next month
       - I want to stay for four days
       - I am going for [3 days](trip_duration)
+      - my trip starts on [20 October 2026](start_date) and ends on [22 October 2026](end_date)
+      - leaving on [5 November 2026](start_date) and returning on [10 November 2026](end_date)
+      - travel from [1 December 2026](start_date) until [7 December 2026](end_date)
+      - I will travel on [20 October 2026](start_date)
+      - I will return on [24 October 2026](end_date)
+      - the trip will be [5 days](trip_duration)
+      - I am travelling for [7 days](trip_duration)
 
   - intent: provide_budget
     examples: |
@@ -69,6 +83,9 @@ nlu:
       - my budget is [500](budget)
       - I want to spend less than [400 euros](budget)
       - I have [700 euros](budget) for the trip
+      - my budget is [600 euros](budget)
+      - I can spend [750](budget)
+      - I have around [1200 euros](budget)
 
   - intent: provide_sustainability_preference
     examples: |
@@ -79,6 +96,9 @@ nlu:
       - I have a [medium](sustainability_level) sustainability preference
       - sustainability is not very important
       - I prefer [low](sustainability_level) environmental impact
+      - choose [low](sustainability_level) sustainability
+      - choose [medium](sustainability_level) sustainability
+      - choose [high](sustainability_level) sustainability
 
   - intent: ask_transport
     examples: |
