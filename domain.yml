@@ -122,6 +122,12 @@ responses:
   utter_trip_information_received:
     - text: "Thanks. I have the information I need to start looking at sustainable travel options."
 
+  utter_form_already_active:
+    - text: "You're already in the middle of planning your trip. I'll continue from the information I still need."
+
+  utter_form_help:
+    - text: "We're still planning your trip. Please answer the question I just asked, or say 'I want to speak to a human' if you'd like advisor assistance."
+
   utter_transport:
     - text: "I can compare available transport options based on factors such as price and estimated carbon emissions."
 
@@ -163,6 +169,12 @@ responses:
 
 forms:
   trip_planning_form:
+    ignored_intents:
+      - greet
+      - plan_trip
+      - request_human
+      - goodbye
+      - help
     required_slots:
       - departure_location
       - destination
