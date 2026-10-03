@@ -58,7 +58,6 @@ rules:
     steps:
       - intent: goodbye
       - action: utter_goodbye
-      - active_loop: null
 
   - rule: Search flights
     steps:
@@ -89,7 +88,6 @@ rules:
     steps:
       - intent: request_human
       - action: action_human_handover
-      - active_loop: null
 
   - rule: Help
     steps:
@@ -109,9 +107,14 @@ rules:
   - rule: Change information
     steps:
       - intent: change_information
-      - action: utter_change_information
+      - action: action_change_information
 
   - rule: Handle out of scope
     steps:
       - intent: out_of_scope
       - action: utter_out_of_scope
+
+  - rule: NLU fallback
+    steps:
+      - intent: nlu_fallback
+      - action: action_phase5_fallback
