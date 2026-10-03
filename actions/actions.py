@@ -6,7 +6,64 @@ import re
 import requests
 
 from rasa_sdk import Action, Tracker
+from rasa_sdk.forms import FormValidationAction
 from rasa_sdk.executor import CollectingDispatcher
+
+
+class ValidateTripPlanningForm(FormValidationAction):
+
+    def name(self) -> Text:
+        return "validate_trip_planning_form"
+
+    def validate_departure_location(
+        self,
+        slot_value: Any,
+        dispatcher: CollectingDispatcher,
+        tracker: Tracker,
+        domain: Dict[Text, Any],
+    ) -> Dict[Text, Any]:
+
+        if slot_value and str(slot_value).strip():
+            return {"departure_location": slot_value}
+
+        dispatcher.utter_message(
+            text="Please provide your departure location."
+        )
+        return {"departure_location": None}
+
+    def validate_destination(
+        self,
+        slot_value: Any,
+        dispatcher: CollectingDispatcher,
+        tracker: Tracker,
+        domain: Dict[Text, Any],
+    ) -> Dict[Text, Any]:
+
+        if slot_value and str(slot_value).strip():
+            return {"destination": slot_value}
+
+        dispatcher.utter_message(
+            text="Please provide your destination."
+        )
+        return {"destination": None}
+
+    def validate_sustainability_level(
+        self,
+        slot_value: Any,
+        dispatcher: CollectingDispatcher,
+        tracker: Tracker,
+        domain: Dict[Text, Any],
+    ) -> Dict[Text, Any]:
+
+        value = str(slot_value).lower().strip()
+
+        if value in {"low", "medium", "high"}:
+            return {"sustainability_level": value}
+
+        dispatcher.utter_message(
+            text="Please choose low, medium, or high."
+        )
+        return {"sustainability_level": None}
 
 
 class ActionSearchFlights(Action):

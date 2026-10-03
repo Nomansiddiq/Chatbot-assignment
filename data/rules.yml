@@ -58,6 +58,7 @@ rules:
     steps:
       - intent: goodbye
       - action: utter_goodbye
+      - active_loop: null
 
   - rule: Search flights
     steps:
@@ -88,6 +89,7 @@ rules:
     steps:
       - intent: request_human
       - action: action_human_handover
+      - active_loop: null
 
   - rule: Help
     steps:
