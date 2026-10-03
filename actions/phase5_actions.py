@@ -1,7 +1,7 @@
 from typing import Text, Dict, Any, List, Optional
 
 from rasa_sdk import Action, Tracker
-from rasa_sdk.events import SlotSet
+from rasa_sdk.events import FollowupAction, SlotSet
 from rasa_sdk.executor import CollectingDispatcher
 
 
@@ -54,6 +54,7 @@ class ActionChangeInformation(Action):
         return [
             SlotSet(target, None),
             SlotSet("requested_slot", target),
+            FollowupAction("trip_planning_form"),
         ]
 
 
