@@ -46,6 +46,14 @@ rules:
       - action: utter_goodbye
       - active_loop: null
 
+  - rule: Change information during active trip planning form
+    condition:
+      - active_loop: trip_planning_form
+    steps:
+      - intent: change_information
+      - action: action_change_information
+      - active_loop: trip_planning_form
+
   - rule: Submit trip planning form
     condition:
       - active_loop: trip_planning_form
@@ -110,13 +118,23 @@ rules:
     steps:
       - intent: change_information
       - action: action_change_information
+      - active_loop: trip_planning_form
 
   - rule: Handle out of scope
     steps:
       - intent: out_of_scope
       - action: utter_out_of_scope
 
+  - rule: NLU fallback during active trip planning form
+    condition:
+      - active_loop: trip_planning_form
+    steps:
+      - intent: nlu_fallback
+      - action: action_phase5_fallback
+      - active_loop: trip_planning_form
+
   - rule: NLU fallback
     steps:
       - intent: nlu_fallback
       - action: action_phase5_fallback
+      - active_loop: null
