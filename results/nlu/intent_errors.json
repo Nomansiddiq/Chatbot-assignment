@@ -1,26 +1,34 @@
 [
   {
-    "text": "hey",
+    "text": "good morning",
     "intent": "greet",
     "intent_prediction": {
       "name": "affirm",
-      "confidence": 0.22409042716026306
+      "confidence": 0.9211872816085815
     }
   },
   {
-    "text": "see you",
+    "text": "good afternoon",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "affirm",
+      "confidence": 0.869171679019928
+    }
+  },
+  {
+    "text": "good evening",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "affirm",
+      "confidence": 0.9455137848854065
+    }
+  },
+  {
+    "text": "thanks bye",
     "intent": "goodbye",
     "intent_prediction": {
       "name": "deny",
-      "confidence": 0.1617165058851242
-    }
-  },
-  {
-    "text": "see you later",
-    "intent": "goodbye",
-    "intent_prediction": {
-      "name": "help",
-      "confidence": 0.15748046338558197
+      "confidence": 0.9909313917160034
     }
   },
   {
@@ -28,31 +36,23 @@
     "intent": "plan_trip",
     "intent_prediction": {
       "name": "provide_sustainability_preference",
-      "confidence": 0.6841490268707275
+      "confidence": 0.6005455255508423
     }
   },
   {
-    "text": "can you help me plan my holiday",
+    "text": "help me organise my journey",
     "intent": "plan_trip",
     "intent_prediction": {
       "name": "help",
-      "confidence": 0.8700161576271057
-    }
-  },
-  {
-    "text": "I want to travel",
-    "intent": "plan_trip",
-    "intent_prediction": {
-      "name": "ask_transport",
-      "confidence": 0.5592500567436218
+      "confidence": 0.5981564521789551
     }
   },
   {
     "text": "I want to travel to Rome",
     "intent": "provide_destination",
     "intent_prediction": {
-      "name": "ask_transport",
-      "confidence": 0.39994022250175476
+      "name": "plan_trip",
+      "confidence": 0.99440997838974
     }
   },
   {
@@ -60,367 +60,15 @@
     "intent": "provide_destination",
     "intent_prediction": {
       "name": "ask_transport",
-      "confidence": 0.690879762172699
+      "confidence": 0.9378763437271118
     }
   },
   {
-    "text": "my departure is Hamburg",
-    "intent": "provide_departure",
-    "intent_prediction": {
-      "name": "affirm",
-      "confidence": 0.2591487169265747
-    }
-  },
-  {
-    "text": "travelling from Cologne",
-    "intent": "provide_departure",
-    "intent_prediction": {
-      "name": "provide_destination",
-      "confidence": 0.5347017645835876
-    }
-  },
-  {
-    "text": "I can spend 750",
-    "intent": "provide_budget",
-    "intent_prediction": {
-      "name": "provide_dates",
-      "confidence": 0.7833539247512817
-    }
-  },
-  {
-    "text": "I prefer low environmental impact",
-    "intent": "provide_sustainability_preference",
-    "intent_prediction": {
-      "name": "ask_carbon",
-      "confidence": 0.9708743691444397
-    }
-  },
-  {
-    "text": "what is the most sustainable way to travel",
-    "intent": "ask_transport",
-    "intent_prediction": {
-      "name": "provide_sustainability_preference",
-      "confidence": 0.950153112411499
-    }
-  },
-  {
-    "text": "tell me about transport",
-    "intent": "ask_transport",
-    "intent_prediction": {
-      "name": "out_of_scope",
-      "confidence": 0.8970897197723389
-    }
-  },
-  {
-    "text": "What is the best way to get there?",
-    "intent": "ask_transport",
-    "intent_prediction": {
-      "name": "request_recommendation",
-      "confidence": 0.2568368911743164
-    }
-  },
-  {
-    "text": "where can I stay",
-    "intent": "ask_hotel",
-    "intent_prediction": {
-      "name": "change_information",
-      "confidence": 0.6204442381858826
-    }
-  },
-  {
-    "text": "what is the carbon footprint",
-    "intent": "ask_carbon",
-    "intent_prediction": {
-      "name": "ask_activities",
-      "confidence": 0.4400749206542969
-    }
-  },
-  {
-    "text": "suggest sustainable activities",
-    "intent": "ask_activities",
-    "intent_prediction": {
-      "name": "provide_sustainability_preference",
-      "confidence": 0.2761337161064148
-    }
-  },
-  {
-    "text": "what can I visit",
-    "intent": "ask_activities",
-    "intent_prediction": {
-      "name": "provide_destination",
-      "confidence": 0.8588206768035889
-    }
-  },
-  {
-    "text": "show me the best options",
-    "intent": "request_recommendation",
-    "intent_prediction": {
-      "name": "ask_transport",
-      "confidence": 0.8971704244613647
-    }
-  },
-  {
-    "text": "find the most suitable option",
-    "intent": "request_recommendation",
-    "intent_prediction": {
-      "name": "ask_transport",
-      "confidence": 0.9482468366622925
-    }
-  },
-  {
-    "text": "can I talk to an agent",
-    "intent": "request_human",
-    "intent_prediction": {
-      "name": "ask_transport",
-      "confidence": 0.6278650760650635
-    }
-  },
-  {
-    "text": "transfer me to an advisor",
-    "intent": "request_human",
-    "intent_prediction": {
-      "name": "provide_destination",
-      "confidence": 0.26178327202796936
-    }
-  },
-  {
-    "text": "yes please",
-    "intent": "affirm",
-    "intent_prediction": {
-      "name": "change_information",
-      "confidence": 0.3653469681739807
-    }
-  },
-  {
-    "text": "that sounds good",
-    "intent": "affirm",
-    "intent_prediction": {
-      "name": "greet",
-      "confidence": 0.3790587782859802
-    }
-  },
-  {
-    "text": "absolutely",
-    "intent": "affirm",
-    "intent_prediction": {
-      "name": "goodbye",
-      "confidence": 0.22864945232868195
-    }
-  },
-  {
-    "text": "definitely",
-    "intent": "affirm",
-    "intent_prediction": {
-      "name": "goodbye",
-      "confidence": 0.2865651249885559
-    }
-  },
-  {
-    "text": "of course",
-    "intent": "affirm",
-    "intent_prediction": {
-      "name": "deny",
-      "confidence": 0.24188825488090515
-    }
-  },
-  {
-    "text": "that's not correct",
-    "intent": "deny",
-    "intent_prediction": {
-      "name": "affirm",
-      "confidence": 0.9539892673492432
-    }
-  },
-  {
-    "text": "incorrect",
-    "intent": "deny",
-    "intent_prediction": {
-      "name": "affirm",
-      "confidence": 0.9911158084869385
-    }
-  },
-  {
-    "text": "that's not right",
-    "intent": "deny",
-    "intent_prediction": {
-      "name": "affirm",
-      "confidence": 0.9707052707672119
-    }
-  },
-  {
-    "text": "I want to change my destination",
-    "intent": "change_information",
-    "intent_prediction": {
-      "name": "provide_destination",
-      "confidence": 0.7737484574317932
-    }
-  },
-  {
-    "text": "change my destination",
-    "intent": "change_information",
-    "intent_prediction": {
-      "name": "provide_destination",
-      "confidence": 0.7243109345436096
-    }
-  },
-  {
-    "text": "I need a different destination",
-    "intent": "change_information",
-    "intent_prediction": {
-      "name": "provide_destination",
-      "confidence": 0.9882710576057434
-    }
-  },
-  {
-    "text": "reduce my budget",
-    "intent": "change_information",
-    "intent_prediction": {
-      "name": "provide_budget",
-      "confidence": 0.7446585893630981
-    }
-  },
-  {
-    "text": "change my sustainability preference",
-    "intent": "change_information",
-    "intent_prediction": {
-      "name": "provide_sustainability_preference",
-      "confidence": 0.9137542843818665
-    }
-  },
-  {
-    "text": "I need to correct my trip details",
-    "intent": "change_information",
-    "intent_prediction": {
-      "name": "affirm",
-      "confidence": 0.5918304324150085
-    }
-  },
-  {
-    "text": "what can you do",
-    "intent": "help",
-    "intent_prediction": {
-      "name": "ask_activities",
-      "confidence": 0.6106423735618591
-    }
-  },
-  {
-    "text": "what information do you need",
-    "intent": "help",
-    "intent_prediction": {
-      "name": "change_information",
-      "confidence": 0.9626704454421997
-    }
-  },
-  {
-    "text": "what is the weather",
-    "intent": "out_of_scope",
-    "intent_prediction": {
-      "name": "ask_activities",
-      "confidence": 0.44253936409950256
-    }
-  },
-  {
-    "text": "who is the president",
-    "intent": "out_of_scope",
-    "intent_prediction": {
-      "name": "affirm",
-      "confidence": 0.14969798922538757
-    }
-  },
-  {
-    "text": "what time is it",
-    "intent": "out_of_scope",
-    "intent_prediction": {
-      "name": "ask_activities",
-      "confidence": 0.26616501808166504
-    }
-  },
-  {
-    "text": "bye",
-    "intent": "goodbye",
-    "intent_prediction": {
-      "name": "greet",
-      "confidence": 0.3516039252281189
-    }
-  },
-  {
-    "text": "thanks bye",
-    "intent": "goodbye",
-    "intent_prediction": {
-      "name": "greet",
-      "confidence": 0.2567048668861389
-    }
-  },
-  {
-    "text": "I am done",
-    "intent": "goodbye",
-    "intent_prediction": {
-      "name": "greet",
-      "confidence": 0.3487338721752167
-    }
-  },
-  {
-    "text": "help me organise my journey",
-    "intent": "plan_trip",
-    "intent_prediction": {
-      "name": "provide_departure",
-      "confidence": 0.9152902960777283
-    }
-  },
-  {
-    "text": "I want to visit Berlin",
-    "intent": "provide_destination",
-    "intent_prediction": {
-      "name": "plan_trip",
-      "confidence": 0.26078224182128906
-    }
-  },
-  {
-    "text": "I am travelling to Paris",
-    "intent": "provide_destination",
-    "intent_prediction": {
-      "name": "provide_departure",
-      "confidence": 0.552639365196228
-    }
-  },
-  {
-    "text": "my destination is Prague",
-    "intent": "provide_destination",
-    "intent_prediction": {
-      "name": "change_information",
-      "confidence": 0.8709241151809692
-    }
-  },
-  {
-    "text": "I would like to visit Vienna",
+    "text": "I want to visit Tokyo",
     "intent": "provide_destination",
     "intent_prediction": {
       "name": "ask_activities",
-      "confidence": 0.3786483705043793
-    }
-  },
-  {
-    "text": "I will travel from Munich",
-    "intent": "provide_departure",
-    "intent_prediction": {
-      "name": "provide_destination",
-      "confidence": 0.5311625599861145
-    }
-  },
-  {
-    "text": "my trip starts in Tokyo",
-    "intent": "provide_departure",
-    "intent_prediction": {
-      "name": "ask_transport",
-      "confidence": 0.788773238658905
-    }
-  },
-  {
-    "text": "I want to travel next month",
-    "intent": "provide_dates",
-    "intent_prediction": {
-      "name": "plan_trip",
-      "confidence": 0.9909030795097351
+      "confidence": 0.7352162003517151
     }
   },
   {
@@ -428,47 +76,63 @@
     "intent": "provide_sustainability_preference",
     "intent_prediction": {
       "name": "plan_trip",
-      "confidence": 0.8921424150466919
+      "confidence": 0.9460802674293518
     }
   },
   {
-    "text": "I want the most sustainable option",
+    "text": "I prefer low environmental impact",
     "intent": "provide_sustainability_preference",
     "intent_prediction": {
-      "name": "request_recommendation",
-      "confidence": 0.7850939035415649
+      "name": "deny",
+      "confidence": 0.39493244886398315
     }
   },
   {
-    "text": "I want to book a flight",
+    "text": "how can I get there",
+    "intent": "ask_transport",
+    "intent_prediction": {
+      "name": "greet",
+      "confidence": 0.6590148210525513
+    }
+  },
+  {
+    "text": "what is the most sustainable way to travel",
+    "intent": "ask_transport",
+    "intent_prediction": {
+      "name": "provide_sustainability_preference",
+      "confidence": 0.9019615054130554
+    }
+  },
+  {
+    "text": "How can I travel there?",
     "intent": "ask_transport",
     "intent_prediction": {
       "name": "plan_trip",
-      "confidence": 0.6143283843994141
+      "confidence": 0.8570099472999573
     }
   },
   {
-    "text": "I need a hotel",
+    "text": "What is the best way to get there?",
+    "intent": "ask_transport",
+    "intent_prediction": {
+      "name": "request_recommendation",
+      "confidence": 0.4396553337574005
+    }
+  },
+  {
+    "text": "Can I travel by bus?",
+    "intent": "ask_transport",
+    "intent_prediction": {
+      "name": "plan_trip",
+      "confidence": 0.9560950994491577
+    }
+  },
+  {
+    "text": "where can I stay",
     "intent": "ask_hotel",
     "intent_prediction": {
-      "name": "help",
-      "confidence": 0.3224385976791382
-    }
-  },
-  {
-    "text": "what sustainable hotels are available",
-    "intent": "ask_hotel",
-    "intent_prediction": {
-      "name": "ask_transport",
-      "confidence": 0.9964667558670044
-    }
-  },
-  {
-    "text": "calculate the environmental impact",
-    "intent": "ask_carbon",
-    "intent_prediction": {
-      "name": "provide_sustainability_preference",
-      "confidence": 0.9711170196533203
+      "name": "change_information",
+      "confidence": 0.5042875409126282
     }
   },
   {
@@ -476,87 +140,23 @@
     "intent": "ask_activities",
     "intent_prediction": {
       "name": "help",
-      "confidence": 0.8430992960929871
-    }
-  },
-  {
-    "text": "what activities are available",
-    "intent": "ask_activities",
-    "intent_prediction": {
-      "name": "ask_transport",
-      "confidence": 0.5122515559196472
-    }
-  },
-  {
-    "text": "recommend things to do",
-    "intent": "ask_activities",
-    "intent_prediction": {
-      "name": "request_recommendation",
-      "confidence": 0.9043816328048706
-    }
-  },
-  {
-    "text": "what do you recommend",
-    "intent": "request_recommendation",
-    "intent_prediction": {
-      "name": "ask_activities",
-      "confidence": 0.2336585968732834
-    }
-  },
-  {
-    "text": "what would you suggest",
-    "intent": "request_recommendation",
-    "intent_prediction": {
-      "name": "ask_activities",
-      "confidence": 0.8083279132843018
+      "confidence": 0.4576234221458435
     }
   },
   {
     "text": "connect me with a person",
     "intent": "request_human",
     "intent_prediction": {
-      "name": "plan_trip",
-      "confidence": 0.3843008577823639
-    }
-  },
-  {
-    "text": "I want to speak to someone",
-    "intent": "request_human",
-    "intent_prediction": {
-      "name": "provide_destination",
-      "confidence": 0.8699792623519897
+      "name": "out_of_scope",
+      "confidence": 0.7238646745681763
     }
   },
   {
     "text": "correct",
     "intent": "affirm",
     "intent_prediction": {
-      "name": "deny",
-      "confidence": 0.973949670791626
-    }
-  },
-  {
-    "text": "that's right",
-    "intent": "affirm",
-    "intent_prediction": {
-      "name": "deny",
-      "confidence": 0.9885453581809998
-    }
-  },
-  {
-    "text": "sure",
-    "intent": "affirm",
-    "intent_prediction": {
-      "name": "greet",
-      "confidence": 0.5594105124473572
-    }
-  },
-  {
-    "text": "sure thing",
-    "intent": "affirm",
-    "intent_prediction": {
-      "name": "greet",
-      "confidence": 0.38877740502357483
+      "name": "change_information",
+      "confidence": 0.8221920132637024
     }
   },
   {
@@ -564,63 +164,319 @@
     "intent": "affirm",
     "intent_prediction": {
       "name": "greet",
-      "confidence": 0.5599722862243652
+      "confidence": 0.31025126576423645
     }
   },
   {
-    "text": "no",
+    "text": "that's not right",
     "intent": "deny",
     "intent_prediction": {
-      "name": "greet",
-      "confidence": 0.5125806927680969
+      "name": "affirm",
+      "confidence": 0.5659441947937012
     }
   },
   {
-    "text": "I disagree",
-    "intent": "deny",
+    "text": "I want to change my destination",
+    "intent": "change_information",
     "intent_prediction": {
-      "name": "greet",
-      "confidence": 0.5989020466804504
+      "name": "provide_destination",
+      "confidence": 0.7388246655464172
+    }
+  },
+  {
+    "text": "change my destination",
+    "intent": "change_information",
+    "intent_prediction": {
+      "name": "provide_destination",
+      "confidence": 0.7497758865356445
+    }
+  },
+  {
+    "text": "I need a different destination",
+    "intent": "change_information",
+    "intent_prediction": {
+      "name": "provide_destination",
+      "confidence": 0.9922196865081787
+    }
+  },
+  {
+    "text": "change my sustainability preference",
+    "intent": "change_information",
+    "intent_prediction": {
+      "name": "provide_sustainability_preference",
+      "confidence": 0.9761874079704285
     }
   },
   {
     "text": "I entered the wrong information",
     "intent": "change_information",
     "intent_prediction": {
+      "name": "request_recommendation",
+      "confidence": 0.255641371011734
+    }
+  },
+  {
+    "text": "what is the weather",
+    "intent": "out_of_scope",
+    "intent_prediction": {
       "name": "help",
-      "confidence": 0.8822579383850098
+      "confidence": 0.2972232401371002
     }
   },
   {
-    "text": "help",
-    "intent": "help",
+    "text": "who is the president",
+    "intent": "out_of_scope",
     "intent_prediction": {
-      "name": "plan_trip",
-      "confidence": 0.9272881150245667
+      "name": "greet",
+      "confidence": 0.30416807532310486
     }
   },
   {
-    "text": "how can you help me",
-    "intent": "help",
+    "text": "what time is it",
+    "intent": "out_of_scope",
+    "intent_prediction": {
+      "name": "help",
+      "confidence": 0.33917665481567383
+    }
+  },
+  {
+    "text": "hello",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "affirm",
+      "confidence": 0.3192773461341858
+    }
+  },
+  {
+    "text": "hi",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "affirm",
+      "confidence": 0.4433957636356354
+    }
+  },
+  {
+    "text": "hi there",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "ask_activities",
+      "confidence": 0.2388664036989212
+    }
+  },
+  {
+    "text": "hello there",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "ask_activities",
+      "confidence": 0.25724828243255615
+    }
+  },
+  {
+    "text": "goodbye",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "greet",
+      "confidence": 0.6287906765937805
+    }
+  },
+  {
+    "text": "I am done",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "deny",
+      "confidence": 0.7906103134155273
+    }
+  },
+  {
+    "text": "can you help me plan my holiday",
+    "intent": "plan_trip",
+    "intent_prediction": {
+      "name": "help",
+      "confidence": 0.8444132208824158
+    }
+  },
+  {
+    "text": "I want to travel",
+    "intent": "plan_trip",
+    "intent_prediction": {
+      "name": "ask_transport",
+      "confidence": 0.6099324822425842
+    }
+  },
+  {
+    "text": "I am travelling to Paris",
+    "intent": "provide_destination",
+    "intent_prediction": {
+      "name": "provide_dates",
+      "confidence": 0.5161129236221313
+    }
+  },
+  {
+    "text": "my destination is Prague",
+    "intent": "provide_destination",
+    "intent_prediction": {
+      "name": "change_information",
+      "confidence": 0.5433623194694519
+    }
+  },
+  {
+    "text": "I want to travel next month",
+    "intent": "provide_dates",
+    "intent_prediction": {
+      "name": "ask_transport",
+      "confidence": 0.8172211050987244
+    }
+  },
+  {
+    "text": "I want the most sustainable option",
+    "intent": "provide_sustainability_preference",
+    "intent_prediction": {
+      "name": "ask_transport",
+      "confidence": 0.989655613899231
+    }
+  },
+  {
+    "text": "what sustainable hotels are available",
+    "intent": "ask_hotel",
+    "intent_prediction": {
+      "name": "ask_transport",
+      "confidence": 0.9218204021453857
+    }
+  },
+  {
+    "text": "show me the emissions",
+    "intent": "ask_carbon",
+    "intent_prediction": {
+      "name": "ask_transport",
+      "confidence": 0.8967890739440918
+    }
+  },
+  {
+    "text": "recommend things to do",
+    "intent": "ask_activities",
+    "intent_prediction": {
+      "name": "request_recommendation",
+      "confidence": 0.9726772904396057
+    }
+  },
+  {
+    "text": "what can I visit",
+    "intent": "ask_activities",
+    "intent_prediction": {
+      "name": "provide_destination",
+      "confidence": 0.39356687664985657
+    }
+  },
+  {
+    "text": "show me the best options",
+    "intent": "request_recommendation",
+    "intent_prediction": {
+      "name": "ask_transport",
+      "confidence": 0.9981118440628052
+    }
+  },
+  {
+    "text": "what would you suggest",
+    "intent": "request_recommendation",
+    "intent_prediction": {
+      "name": "ask_activities",
+      "confidence": 0.8936651945114136
+    }
+  },
+  {
+    "text": "find the most suitable option",
+    "intent": "request_recommendation",
+    "intent_prediction": {
+      "name": "ask_transport",
+      "confidence": 0.9976149797439575
+    }
+  },
+  {
+    "text": "transfer me to an advisor",
+    "intent": "request_human",
+    "intent_prediction": {
+      "name": "ask_transport",
+      "confidence": 0.3795842230319977
+    }
+  },
+  {
+    "text": "that sounds good",
+    "intent": "affirm",
+    "intent_prediction": {
+      "name": "greet",
+      "confidence": 0.8201949000358582
+    }
+  },
+  {
+    "text": "no thanks",
+    "intent": "deny",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.9004631042480469
+    }
+  },
+  {
+    "text": "I disagree",
+    "intent": "deny",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.33088818192481995
+    }
+  },
+  {
+    "text": "incorrect",
+    "intent": "deny",
+    "intent_prediction": {
+      "name": "affirm",
+      "confidence": 0.9902473092079163
+    }
+  },
+  {
+    "text": "increase my budget",
+    "intent": "change_information",
+    "intent_prediction": {
+      "name": "provide_budget",
+      "confidence": 0.7758722901344299
+    }
+  },
+  {
+    "text": "I need to correct my trip details",
+    "intent": "change_information",
     "intent_prediction": {
       "name": "plan_trip",
-      "confidence": 0.6868256330490112
+      "confidence": 0.6158626675605774
+    }
+  },
+  {
+    "text": "what can you do",
+    "intent": "help",
+    "intent_prediction": {
+      "name": "ask_activities",
+      "confidence": 0.9058894515037537
+    }
+  },
+  {
+    "text": "what are your features",
+    "intent": "help",
+    "intent_prediction": {
+      "name": "ask_activities",
+      "confidence": 0.655468225479126
     }
   },
   {
     "text": "tell me a joke",
     "intent": "out_of_scope",
     "intent_prediction": {
-      "name": "ask_transport",
-      "confidence": 0.45843496918678284
+      "name": "plan_trip",
+      "confidence": 0.4088512659072876
     }
   },
   {
     "text": "help me with my homework",
     "intent": "out_of_scope",
     "intent_prediction": {
-      "name": "plan_trip",
-      "confidence": 0.7917289137840271
+      "name": "help",
+      "confidence": 0.40458500385284424
     }
   }
 ]
