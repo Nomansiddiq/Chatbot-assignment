@@ -2,11 +2,7 @@ from datetime import datetime
 from typing import List, Dict, Any
 
 
-def normalize(
-    value: float,
-    minimum: float,
-    maximum: float,
-) -> float:
+def normalize(value: float, minimum: float, maximum: float) -> float:
     """Convert a value to a 0-1 scale."""
     if maximum == minimum:
         return 1.0
@@ -16,12 +12,8 @@ def normalize(
 def calculate_duration_minutes(flight: Dict[str, Any]) -> int | None:
     """Calculate flight duration in minutes from ISO timestamps."""
     try:
-        departure = datetime.fromisoformat(
-            flight["departure"].replace("Z", "+00:00")
-        )
-        arrival = datetime.fromisoformat(
-            flight["arrival"].replace("Z", "+00:00")
-        )
+        departure = datetime.fromisoformat(flight["departure"].replace("Z", "+00:00"))
+        arrival = datetime.fromisoformat(flight["arrival"].replace("Z", "+00:00"))
         return max(0, int((arrival - departure).total_seconds() / 60))
     except (KeyError, TypeError, ValueError):
         return None
@@ -41,20 +33,10 @@ def rank_flights(
     sustainability_level: str = "medium",
     budget: float | None = None,
 ) -> List[Dict[str, Any]]:
-    """
-    Filter flights by budget and rank the remaining flights by price and
-    carbon emissions.
+    """Filter affordable flights and rank them by price/carbon preference.
 
-    Sustainability weighting:
-        low:    price 70%, carbon 30%
-        medium: price 50%, carbon 50%
-        high:   price 30%, carbon 70%
-
-    Budget is used as a hard affordability filter. Price and carbon scores
-    are then normalised relative to the flights that remain. This keeps the
-    two ranking dimensions on the same 0-1 scale, so the configured weights
-    have their intended meaning (for example, a low-sustainability preference
-    genuinely prioritises the cheapest affordable option).
+    Low sustainability means price is the primary ordering criterion.
+    Medium/high preferences use the weighted price/carbon score.
     """
     if not flights:
         return []
@@ -98,15 +80,9 @@ def rank_flights(
     for flight in valid_flights:
         price = float(flight["price"])
         carbon = float(flight["carbon_kg"])
-
-        # Lower price and lower carbon are both better.
         price_score = 1.0 - normalize(price, min_price, max_price)
         carbon_score = 1.0 - normalize(carbon, min_emissions, max_emissions)
-
-        final_score = (
-            price_weight * price_score
-            + carbon_weight * carbon_score
-        )
+        final_score = price_weight * price_score + carbon_weight * carbon_score
 
         if sustainability_level == "high":
             ranking_reason = (
@@ -138,14 +114,18 @@ def rank_flights(
         ranked_flight["ranking_reason"] = ranking_reason
         ranked.append(ranked_flight)
 
-    ranked.sort(
-        key=lambda flight: (
-            flight["final_score"],
-            flight["carbon_score"],
-            flight["price_score"],
-        ),
-        reverse=True,
-    )
+    if sustainability_level == "low":
+        # Low sustainability explicitly means price-first recommendations.
+        ranked.sort(key=lambda flight: (float(flight["price"]), -flight["final_score"], flight["carbon_score"]))
+    else:
+        ranked.sort(
+            key=lambda flight: (
+                flight["final_score"],
+                flight["carbon_score"],
+                flight["price_score"],
+            ),
+            reverse=True,
+        )
 
     for position, flight in enumerate(ranked, start=1):
         flight["ranking"] = position
