@@ -1,2 +1,4 @@
-pytest==8.3.5
+# Keep pytest compatible with Rasa 3.6.x, which requires packaging<21.
+pytest==7.4.4
 httpx==0.27.2
+packaging==20.9
