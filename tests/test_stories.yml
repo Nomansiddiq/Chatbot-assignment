@@ -13,6 +13,7 @@ stories:
       - user: |
           I want to plan a trip
         intent: plan_trip
+      - action: action_reset_trip
       - action: trip_planning_form
       - active_loop: trip_planning_form
 
