@@ -5,7 +5,9 @@ rasa data validate
 if ($LASTEXITCODE -ne 0) { throw "Rasa data validation failed." }
 
 Write-Host "=== Phase 6: Python regression tests ===" -ForegroundColor Cyan
-pytest
+# Use the active virtual environment explicitly. This works even when the
+# pytest executable is not exposed on PATH.
+python -m pytest
 if ($LASTEXITCODE -ne 0) { throw "Pytest failed." }
 
 Write-Host "=== Phase 6: Fresh model training ===" -ForegroundColor Cyan
