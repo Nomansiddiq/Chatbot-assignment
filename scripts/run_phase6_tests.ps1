@@ -9,12 +9,8 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host "=== Phase 6: Python regression tests ===" -ForegroundColor Cyan
-
-python -m pytest
-
-if ($LASTEXITCODE -ne 0) {
-    throw "Pytest failed."
-}
+pytest
+if ($LASTEXITCODE -ne 0) { throw "Pytest failed." }
 
 Write-Host "=== Phase 6: Fresh model training ===" -ForegroundColor Cyan
 
