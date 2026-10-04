@@ -61,7 +61,13 @@ def test_high_sustainability_prefers_lower_carbon_when_price_difference_is_reaso
 
 def test_low_sustainability_prefers_price():
     ranked = rank_flights(SAMPLE_FLIGHTS, sustainability_level="low", budget=200)
+
     assert ranked[0]["flight_number"] == "CA1"
+    assert ranked[0]["price_score"] == 1.0
+    assert ranked[0]["carbon_score"] == 0.0
+    assert ranked[0]["final_score"] == 0.7
+    assert ranked[1]["flight_number"] == "GA2"
+    assert ranked[1]["final_score"] == 0.65
 
 
 def test_invalid_inputs_are_rejected():
