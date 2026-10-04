@@ -1,11 +1,50 @@
 {
+  "start_date": {
+    "precision": 0.6666666666666666,
+    "recall": 0.8333333333333334,
+    "f1-score": 0.7407407407407408,
+    "support": 24,
+    "confused_with": {
+      "end_date": 2
+    }
+  },
+  "budget": {
+    "precision": 0.8421052631578947,
+    "recall": 1.0,
+    "f1-score": 0.9142857142857143,
+    "support": 16,
+    "confused_with": {}
+  },
+  "departure_location": {
+    "precision": 0.75,
+    "recall": 0.3,
+    "f1-score": 0.4285714285714285,
+    "support": 10,
+    "confused_with": {}
+  },
   "end_date": {
-    "precision": 0.2,
-    "recall": 0.06666666666666667,
-    "f1-score": 0.1,
+    "precision": 0.6666666666666666,
+    "recall": 0.26666666666666666,
+    "f1-score": 0.3809523809523809,
     "support": 15,
     "confused_with": {
-      "start_date": 12
+      "start_date": 10
+    }
+  },
+  "sustainability_level": {
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1-score": 0.75,
+    "support": 8,
+    "confused_with": {}
+  },
+  "trip_duration": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 6,
+    "confused_with": {
+      "budget": 3
     }
   },
   "destination": {
@@ -17,60 +56,23 @@
       "departure_location": 1
     }
   },
-  "trip_duration": {
-    "precision": 0.8571428571428571,
-    "recall": 1.0,
-    "f1-score": 0.923076923076923,
-    "support": 6,
-    "confused_with": {}
-  },
-  "sustainability_level": {
-    "precision": 1.0,
-    "recall": 0.75,
-    "f1-score": 0.8571428571428571,
-    "support": 8,
-    "confused_with": {}
-  },
-  "start_date": {
-    "precision": 0.6,
-    "recall": 0.75,
-    "f1-score": 0.6666666666666665,
-    "support": 24,
-    "confused_with": {
-      "end_date": 4
-    }
-  },
-  "departure_location": {
-    "precision": 0.75,
-    "recall": 0.3,
-    "f1-score": 0.4285714285714285,
-    "support": 10,
-    "confused_with": {}
-  },
-  "budget": {
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1-score": 1.0,
-    "support": 16,
-    "confused_with": {}
-  },
   "micro avg": {
-    "precision": 0.7352941176470589,
-    "recall": 0.5617977528089888,
-    "f1-score": 0.6369426751592357,
+    "precision": 0.7205882352941176,
+    "recall": 0.550561797752809,
+    "f1-score": 0.624203821656051,
     "support": 89
   },
   "macro avg": {
-    "precision": 0.6295918367346938,
-    "recall": 0.5523809523809523,
-    "f1-score": 0.5679225536368393,
+    "precision": 0.525062656641604,
+    "recall": 0.45,
+    "f1-score": 0.4592214663643235,
     "support": 89
   },
   "weighted avg": {
-    "precision": 0.607223113964687,
-    "recall": 0.5617977528089888,
-    "f1-score": 0.5638350413631311,
+    "precision": 0.5952099349497338,
+    "recall": 0.550561797752809,
+    "f1-score": 0.5438915641162833,
     "support": 89
   },
-  "accuracy": 0.9528301886792453
+  "accuracy": 0.9492924528301887
 }

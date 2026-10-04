@@ -1,12 +1,90 @@
 {
+  "greet": {
+    "precision": 0.7142857142857143,
+    "recall": 0.625,
+    "f1-score": 0.6666666666666666,
+    "support": 8,
+    "confused_with": {
+      "ask_transport": 2,
+      "goodbye": 1
+    }
+  },
+  "provide_departure": {
+    "precision": 0.6666666666666666,
+    "recall": 0.6,
+    "f1-score": 0.631578947368421,
+    "support": 10,
+    "confused_with": {
+      "provide_destination": 1,
+      "plan_trip": 1
+    }
+  },
+  "ask_transport": {
+    "precision": 0.6470588235294118,
+    "recall": 0.88,
+    "f1-score": 0.7457627118644068,
+    "support": 25,
+    "confused_with": {
+      "request_recommendation": 1,
+      "ask_activities": 1
+    }
+  },
+  "provide_sustainability_preference": {
+    "precision": 0.7777777777777778,
+    "recall": 0.7,
+    "f1-score": 0.7368421052631577,
+    "support": 10,
+    "confused_with": {
+      "ask_activities": 1,
+      "ask_hotel": 1
+    }
+  },
+  "request_human": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 6,
+    "confused_with": {
+      "provide_destination": 2,
+      "ask_transport": 2,
+      "plan_trip": 2
+    }
+  },
+  "ask_carbon": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 6,
+    "confused_with": {}
+  },
+  "change_information": {
+    "precision": 0.7142857142857143,
+    "recall": 0.5882352941176471,
+    "f1-score": 0.6451612903225806,
+    "support": 17,
+    "confused_with": {
+      "provide_destination": 3,
+      "provide_sustainability_preference": 2
+    }
+  },
   "affirm": {
-    "precision": 0.5882352941176471,
-    "recall": 0.7692307692307693,
-    "f1-score": 0.6666666666666667,
+    "precision": 0.6923076923076923,
+    "recall": 0.6923076923076923,
+    "f1-score": 0.6923076923076923,
     "support": 13,
     "confused_with": {
       "greet": 2,
-      "change_information": 1
+      "deny": 1
+    }
+  },
+  "plan_trip": {
+    "precision": 0.5263157894736842,
+    "recall": 0.7692307692307693,
+    "f1-score": 0.625,
+    "support": 13,
+    "confused_with": {
+      "provide_destination": 1,
+      "provide_departure": 1
     }
   },
   "out_of_scope": {
@@ -15,189 +93,111 @@
     "f1-score": 0.0,
     "support": 5,
     "confused_with": {
-      "help": 3,
-      "greet": 1,
-      "plan_trip": 1
-    }
-  },
-  "goodbye": {
-    "precision": 0.6,
-    "recall": 0.5,
-    "f1-score": 0.5454545454545454,
-    "support": 6,
-    "confused_with": {
-      "deny": 2,
-      "greet": 1
-    }
-  },
-  "plan_trip": {
-    "precision": 0.6,
-    "recall": 0.6923076923076923,
-    "f1-score": 0.6428571428571429,
-    "support": 13,
-    "confused_with": {
-      "help": 2,
-      "provide_sustainability_preference": 1
-    }
-  },
-  "ask_transport": {
-    "precision": 0.6896551724137931,
-    "recall": 0.8,
-    "f1-score": 0.7407407407407408,
-    "support": 25,
-    "confused_with": {
-      "plan_trip": 2,
-      "request_recommendation": 1
-    }
-  },
-  "help": {
-    "precision": 0.3333333333333333,
-    "recall": 0.6,
-    "f1-score": 0.42857142857142855,
-    "support": 5,
-    "confused_with": {
-      "ask_activities": 2
-    }
-  },
-  "provide_departure": {
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1-score": 1.0,
-    "support": 10,
-    "confused_with": {}
-  },
-  "request_human": {
-    "precision": 1.0,
-    "recall": 0.6666666666666666,
-    "f1-score": 0.8,
-    "support": 6,
-    "confused_with": {
-      "ask_transport": 1,
-      "out_of_scope": 1
-    }
-  },
-  "provide_budget": {
-    "precision": 0.9,
-    "recall": 1.0,
-    "f1-score": 0.9473684210526316,
-    "support": 9,
-    "confused_with": {}
-  },
-  "ask_activities": {
-    "precision": 0.3333333333333333,
-    "recall": 0.5,
-    "f1-score": 0.4,
-    "support": 6,
-    "confused_with": {
       "request_recommendation": 1,
-      "provide_destination": 1
-    }
-  },
-  "provide_destination": {
-    "precision": 0.5555555555555556,
-    "recall": 0.5,
-    "f1-score": 0.5263157894736842,
-    "support": 10,
-    "confused_with": {
-      "ask_activities": 1,
-      "provide_dates": 1
-    }
-  },
-  "request_recommendation": {
-    "precision": 0.5714285714285714,
-    "recall": 0.5714285714285714,
-    "f1-score": 0.5714285714285714,
-    "support": 7,
-    "confused_with": {
-      "ask_transport": 2,
+      "provide_budget": 1,
       "ask_activities": 1
     }
   },
-  "change_information": {
-    "precision": 0.7692307692307693,
-    "recall": 0.5882352941176471,
-    "f1-score": 0.6666666666666667,
-    "support": 17,
+  "ask_activities": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1-score": 0.5,
+    "support": 6,
     "confused_with": {
-      "provide_destination": 3,
+      "ask_transport": 2,
       "request_recommendation": 1
     }
   },
-  "provide_dates": {
-    "precision": 0.9285714285714286,
-    "recall": 0.9285714285714286,
-    "f1-score": 0.9285714285714286,
-    "support": 14,
+  "goodbye": {
+    "precision": 0.5,
+    "recall": 0.6666666666666666,
+    "f1-score": 0.5714285714285715,
+    "support": 6,
     "confused_with": {
-      "ask_transport": 1
+      "deny": 2
     }
   },
-  "provide_sustainability_preference": {
-    "precision": 0.7,
-    "recall": 0.7,
-    "f1-score": 0.7,
+  "request_recommendation": {
+    "precision": 0.625,
+    "recall": 0.7142857142857143,
+    "f1-score": 0.6666666666666666,
+    "support": 7,
+    "confused_with": {
+      "ask_transport": 2
+    }
+  },
+  "provide_budget": {
+    "precision": 0.8181818181818182,
+    "recall": 1.0,
+    "f1-score": 0.9,
+    "support": 9,
+    "confused_with": {}
+  },
+  "provide_destination": {
+    "precision": 0.36363636363636365,
+    "recall": 0.4,
+    "f1-score": 0.380952380952381,
     "support": 10,
     "confused_with": {
-      "ask_transport": 1,
-      "plan_trip": 1
+      "provide_departure": 2,
+      "plan_trip": 2
     }
   },
-  "greet": {
-    "precision": 0.16666666666666666,
-    "recall": 0.125,
-    "f1-score": 0.14285714285714288,
-    "support": 8,
+  "help": {
+    "precision": 0.75,
+    "recall": 0.6,
+    "f1-score": 0.6666666666666665,
+    "support": 5,
     "confused_with": {
-      "affirm": 5,
-      "ask_activities": 2
+      "plan_trip": 1,
+      "affirm": 1
     }
   },
   "deny": {
-    "precision": 0.7,
-    "recall": 0.6363636363636364,
-    "f1-score": 0.6666666666666666,
+    "precision": 0.6,
+    "recall": 0.5454545454545454,
+    "f1-score": 0.5714285714285713,
     "support": 11,
     "confused_with": {
-      "affirm": 2,
+      "affirm": 3,
       "goodbye": 2
     }
   },
-  "ask_carbon": {
-    "precision": 1.0,
-    "recall": 0.8333333333333334,
-    "f1-score": 0.9090909090909091,
-    "support": 6,
-    "confused_with": {
-      "ask_transport": 1
-    }
-  },
   "ask_hotel": {
-    "precision": 1.0,
-    "recall": 0.6666666666666666,
-    "f1-score": 0.8,
+    "precision": 0.75,
+    "recall": 0.5,
+    "f1-score": 0.6,
     "support": 6,
     "confused_with": {
-      "ask_transport": 1,
-      "change_information": 1
+      "ask_transport": 3
     }
   },
-  "accuracy": 0.679144385026738,
+  "provide_dates": {
+    "precision": 1.0,
+    "recall": 0.9285714285714286,
+    "f1-score": 0.962962962962963,
+    "support": 14,
+    "confused_with": {
+      "plan_trip": 1
+    }
+  },
+  "accuracy": 0.6684491978609626,
   "macro avg": {
-    "precision": 0.6545268486658472,
-    "recall": 0.6356738978256006,
-    "f1-score": 0.6359608484262222,
+    "precision": 0.6129219136918338,
+    "recall": 0.6163027426649718,
+    "f1-score": 0.6086013280999341,
     "support": 187
   },
   "weighted avg": {
-    "precision": 0.6829995549002827,
-    "recall": 0.679144385026738,
-    "f1-score": 0.6738580503004933,
+    "precision": 0.6446265409250292,
+    "recall": 0.6684491978609626,
+    "f1-score": 0.6495168160269206,
     "support": 187
   },
   "micro avg": {
-    "precision": 0.679144385026738,
-    "recall": 0.679144385026738,
-    "f1-score": 0.679144385026738,
+    "precision": 0.6684491978609626,
+    "recall": 0.6684491978609626,
+    "f1-score": 0.6684491978609626,
     "support": 187
   }
 }

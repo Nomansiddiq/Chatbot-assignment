@@ -1,11 +1,23 @@
 [
   {
-    "text": "I want to travel to Rome",
+    "text": "I want to go to Amsterdam",
     "entities": [
       {
-        "start": 20,
+        "start": 16,
+        "end": 25,
+        "value": "Amsterdam",
+        "entity": "destination"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "I am travelling to Paris",
+    "entities": [
+      {
+        "start": 19,
         "end": 24,
-        "value": "Rome",
+        "value": "Paris",
         "entity": "destination"
       }
     ],
@@ -36,18 +48,6 @@
     "predicted_entities": []
   },
   {
-    "text": "I want to visit Tokyo",
-    "entities": [
-      {
-        "start": 16,
-        "end": 21,
-        "value": "Tokyo",
-        "entity": "destination"
-      }
-    ],
-    "predicted_entities": []
-  },
-  {
     "text": "my destination is Munich",
     "entities": [
       {
@@ -72,12 +72,12 @@
     "predicted_entities": []
   },
   {
-    "text": "my departure is Hamburg",
+    "text": "leaving from Paris",
     "entities": [
       {
-        "start": 16,
-        "end": 23,
-        "value": "Hamburg",
+        "start": 13,
+        "end": 18,
+        "value": "Paris",
         "entity": "departure_location"
       }
     ],
@@ -96,52 +96,23 @@
     "predicted_entities": []
   },
   {
-    "text": "my trip starts in Tokyo",
+    "text": "I am going for 3 days",
     "entities": [
       {
-        "start": 18,
-        "end": 23,
-        "value": "Tokyo",
-        "entity": "departure_location"
-      }
-    ],
-    "predicted_entities": []
-  },
-  {
-    "text": "I am travelling from 10 October 2026 to 15 October 2026",
-    "entities": [
-      {
-        "start": 21,
-        "end": 36,
-        "value": "10 October 2026",
-        "entity": "start_date"
-      },
-      {
-        "start": 40,
-        "end": 55,
-        "value": "15 October 2026",
-        "entity": "end_date"
+        "start": 15,
+        "end": 21,
+        "value": "3 days",
+        "entity": "trip_duration"
       }
     ],
     "predicted_entities": [
       {
-        "entity": "start_date",
-        "start": 21,
-        "end": 36,
-        "confidence_entity": 0.45257407426834106,
-        "value": "10 October 2026",
+        "entity": "budget",
+        "start": 15,
+        "end": 16,
+        "confidence_entity": 0.2805980145931244,
+        "value": "3",
         "extractor": "DIETClassifier"
-      },
-      {
-        "entity": "start_date",
-        "start": 40,
-        "end": 55,
-        "confidence_entity": 0.47681814432144165,
-        "value": "15 October 2026",
-        "extractor": "DIETClassifier",
-        "processors": [
-          "EntitySynonymMapper"
-        ]
       }
     ]
   },
@@ -166,7 +137,7 @@
         "entity": "start_date",
         "start": 18,
         "end": 33,
-        "confidence_entity": 0.4373498558998108,
+        "confidence_entity": 0.6731982827186584,
         "value": "20 October 2026",
         "extractor": "DIETClassifier"
       },
@@ -174,7 +145,7 @@
         "entity": "start_date",
         "start": 46,
         "end": 61,
-        "confidence_entity": 0.4597927927970886,
+        "confidence_entity": 0.5115944743156433,
         "value": "22 October 2026",
         "extractor": "DIETClassifier"
       }
@@ -201,24 +172,16 @@
         "entity": "start_date",
         "start": 11,
         "end": 26,
-        "confidence_entity": 0.3821181058883667,
+        "confidence_entity": 0.685401976108551,
         "value": "5 November 2026",
         "extractor": "DIETClassifier"
       },
       {
         "entity": "start_date",
         "start": 44,
-        "end": 46,
-        "confidence_entity": 0.47381556034088135,
-        "value": "10",
-        "extractor": "DIETClassifier"
-      },
-      {
-        "entity": "start_date",
-        "start": 56,
         "end": 60,
-        "confidence_entity": 0.43347132205963135,
-        "value": "2026",
+        "confidence_entity": 0.5994493365287781,
+        "value": "10 November 2026",
         "extractor": "DIETClassifier"
       }
     ]
@@ -238,35 +201,70 @@
         "entity": "start_date",
         "start": 17,
         "end": 32,
-        "confidence_entity": 0.44594091176986694,
+        "confidence_entity": 0.6714934706687927,
         "value": "24 October 2026",
         "extractor": "DIETClassifier"
       }
     ]
   },
   {
-    "text": "I prefer eco friendly travel",
+    "text": "the trip will be 5 days",
     "entities": [
       {
-        "start": 9,
-        "end": 21,
-        "value": "eco friendly",
-        "entity": "sustainability_level"
+        "start": 17,
+        "end": 23,
+        "value": "5 days",
+        "entity": "trip_duration"
       }
     ],
-    "predicted_entities": []
+    "predicted_entities": [
+      {
+        "entity": "budget",
+        "start": 17,
+        "end": 18,
+        "confidence_entity": 0.2846650183200836,
+        "value": "5",
+        "extractor": "DIETClassifier"
+      }
+    ]
   },
   {
-    "text": "I want to go to Amsterdam",
+    "text": "I am travelling for 7 days",
     "entities": [
       {
-        "start": 16,
-        "end": 25,
-        "value": "Amsterdam",
-        "entity": "destination"
+        "start": 20,
+        "end": 26,
+        "value": "7 days",
+        "entity": "trip_duration"
       }
     ],
-    "predicted_entities": []
+    "predicted_entities": [
+      {
+        "entity": "budget",
+        "start": 20,
+        "end": 21,
+        "confidence_entity": 0.25198110938072205,
+        "value": "7",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "recommend eco friendly accommodation",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "sustainability_level",
+        "start": 10,
+        "end": 22,
+        "confidence_entity": 0.9766663908958435,
+        "value": "eco friendly",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
   },
   {
     "text": "I want to visit Berlin",
@@ -283,7 +281,7 @@
         "entity": "departure_location",
         "start": 16,
         "end": 22,
-        "confidence_entity": 0.9922541379928589,
+        "confidence_entity": 0.9967170357704163,
         "value": "Berlin",
         "extractor": "DIETClassifier",
         "processors": [
@@ -291,18 +289,6 @@
         ]
       }
     ]
-  },
-  {
-    "text": "I am travelling to Paris",
-    "entities": [
-      {
-        "start": 19,
-        "end": 24,
-        "value": "Paris",
-        "entity": "destination"
-      }
-    ],
-    "predicted_entities": []
   },
   {
     "text": "my destination is Prague",
@@ -317,6 +303,18 @@
     "predicted_entities": []
   },
   {
+    "text": "I want to travel to Rome",
+    "entities": [
+      {
+        "start": 20,
+        "end": 24,
+        "value": "Rome",
+        "entity": "destination"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
     "text": "I would like to visit Vienna",
     "entities": [
       {
@@ -324,6 +322,30 @@
         "end": 28,
         "value": "Vienna",
         "entity": "destination"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "I want to visit Tokyo",
+    "entities": [
+      {
+        "start": 16,
+        "end": 21,
+        "value": "Tokyo",
+        "entity": "destination"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "my departure is Hamburg",
+    "entities": [
+      {
+        "start": 16,
+        "end": 23,
+        "value": "Hamburg",
+        "entity": "departure_location"
       }
     ],
     "predicted_entities": []
@@ -353,40 +375,16 @@
     "predicted_entities": []
   },
   {
-    "text": "leaving from Paris",
+    "text": "my trip starts in Tokyo",
     "entities": [
       {
-        "start": 13,
-        "end": 18,
-        "value": "Paris",
+        "start": 18,
+        "end": 23,
+        "value": "Tokyo",
         "entity": "departure_location"
       }
     ],
     "predicted_entities": []
-  },
-  {
-    "text": "I want to travel on 15 October 2026",
-    "entities": [
-      {
-        "start": 20,
-        "end": 35,
-        "value": "15 October 2026",
-        "entity": "start_date"
-      }
-    ],
-    "predicted_entities": [
-      {
-        "entity": "end_date",
-        "start": 20,
-        "end": 35,
-        "confidence_entity": 0.5232550501823425,
-        "value": "15 October 2026",
-        "extractor": "DIETClassifier",
-        "processors": [
-          "EntitySynonymMapper"
-        ]
-      }
-    ]
   },
   {
     "text": "I will leave on 20 December 2026",
@@ -403,7 +401,7 @@
         "entity": "start_date",
         "start": 16,
         "end": 18,
-        "confidence_entity": 0.5911303162574768,
+        "confidence_entity": 0.2768818438053131,
         "value": "20",
         "extractor": "DIETClassifier"
       },
@@ -411,7 +409,7 @@
         "entity": "end_date",
         "start": 28,
         "end": 32,
-        "confidence_entity": 0.48760321736335754,
+        "confidence_entity": 0.3755033016204834,
         "value": "2026",
         "extractor": "DIETClassifier"
       }
@@ -425,7 +423,7 @@
         "entity": "trip_duration",
         "start": 24,
         "end": 28,
-        "confidence_entity": 0.9906732439994812,
+        "confidence_entity": 0.9966257810592651,
         "value": "days",
         "extractor": "DIETClassifier"
       }
@@ -449,10 +447,10 @@
     ],
     "predicted_entities": [
       {
-        "entity": "start_date",
+        "entity": "end_date",
         "start": 12,
         "end": 13,
-        "confidence_entity": 0.49387291073799133,
+        "confidence_entity": 0.3175983726978302,
         "value": "1",
         "extractor": "DIETClassifier"
       },
@@ -460,7 +458,7 @@
         "entity": "start_date",
         "start": 23,
         "end": 27,
-        "confidence_entity": 0.6696953773498535,
+        "confidence_entity": 0.325859010219574,
         "value": "2026",
         "extractor": "DIETClassifier"
       },
@@ -468,7 +466,7 @@
         "entity": "start_date",
         "start": 34,
         "end": 35,
-        "confidence_entity": 0.5144421458244324,
+        "confidence_entity": 0.2741072475910187,
         "value": "7",
         "extractor": "DIETClassifier"
       },
@@ -476,10 +474,22 @@
         "entity": "end_date",
         "start": 45,
         "end": 49,
-        "confidence_entity": 0.6534748077392578,
+        "confidence_entity": 0.4387567937374115,
         "value": "2026",
         "extractor": "DIETClassifier"
       }
     ]
+  },
+  {
+    "text": "I prefer eco friendly travel",
+    "entities": [
+      {
+        "start": 9,
+        "end": 21,
+        "value": "eco friendly",
+        "entity": "sustainability_level"
+      }
+    ],
+    "predicted_entities": []
   }
 ]
