@@ -1,0 +1,76 @@
+{
+  "trip_duration": {
+    "precision": 0.8571428571428571,
+    "recall": 1.0,
+    "f1-score": 0.923076923076923,
+    "support": 6,
+    "confused_with": {}
+  },
+  "destination": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 10,
+    "confused_with": {
+      "departure_location": 3
+    }
+  },
+  "start_date": {
+    "precision": 0.6470588235294118,
+    "recall": 0.9166666666666666,
+    "f1-score": 0.7586206896551724,
+    "support": 24,
+    "confused_with": {}
+  },
+  "sustainability_level": {
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1-score": 0.6666666666666666,
+    "support": 8,
+    "confused_with": {}
+  },
+  "end_date": {
+    "precision": 1.0,
+    "recall": 0.13333333333333333,
+    "f1-score": 0.23529411764705882,
+    "support": 15,
+    "confused_with": {
+      "start_date": 12
+    }
+  },
+  "departure_location": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 10,
+    "confused_with": {
+      "destination": 3
+    }
+  },
+  "budget": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 16,
+    "confused_with": {}
+  },
+  "micro avg": {
+    "precision": 0.7246376811594203,
+    "recall": 0.5617977528089888,
+    "f1-score": 0.6329113924050632,
+    "support": 89
+  },
+  "macro avg": {
+    "precision": 0.6434573829531812,
+    "recall": 0.5071428571428571,
+    "f1-score": 0.5119511995779744,
+    "support": 89
+  },
+  "weighted avg": {
+    "precision": 0.670474931545652,
+    "recall": 0.5617977528089888,
+    "f1-score": 0.5461584627890437,
+    "support": 89
+  },
+  "accuracy": 0.9528301886792453
+}

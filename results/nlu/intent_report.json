@@ -1,0 +1,210 @@
+{
+  "out_of_scope": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 5,
+    "confused_with": {
+      "ask_activities": 2,
+      "affirm": 1,
+      "ask_transport": 1
+    }
+  },
+  "provide_dates": {
+    "precision": 0.9285714285714286,
+    "recall": 0.9285714285714286,
+    "f1-score": 0.9285714285714286,
+    "support": 14,
+    "confused_with": {
+      "plan_trip": 1
+    }
+  },
+  "change_information": {
+    "precision": 0.7142857142857143,
+    "recall": 0.5882352941176471,
+    "f1-score": 0.6451612903225806,
+    "support": 17,
+    "confused_with": {
+      "provide_destination": 3,
+      "help": 1
+    }
+  },
+  "goodbye": {
+    "precision": 0.3333333333333333,
+    "recall": 0.16666666666666666,
+    "f1-score": 0.2222222222222222,
+    "support": 6,
+    "confused_with": {
+      "greet": 3,
+      "help": 1,
+      "deny": 1
+    }
+  },
+  "plan_trip": {
+    "precision": 0.5294117647058824,
+    "recall": 0.6923076923076923,
+    "f1-score": 0.5999999999999999,
+    "support": 13,
+    "confused_with": {
+      "help": 1,
+      "provide_sustainability_preference": 1
+    }
+  },
+  "help": {
+    "precision": 0.16666666666666666,
+    "recall": 0.2,
+    "f1-score": 0.1818181818181818,
+    "support": 5,
+    "confused_with": {
+      "plan_trip": 2,
+      "ask_activities": 1
+    }
+  },
+  "ask_activities": {
+    "precision": 0.125,
+    "recall": 0.16666666666666666,
+    "f1-score": 0.14285714285714288,
+    "support": 6,
+    "confused_with": {
+      "request_recommendation": 1,
+      "ask_transport": 1
+    }
+  },
+  "deny": {
+    "precision": 0.6,
+    "recall": 0.5454545454545454,
+    "f1-score": 0.5714285714285713,
+    "support": 11,
+    "confused_with": {
+      "affirm": 3,
+      "greet": 2
+    }
+  },
+  "provide_budget": {
+    "precision": 0.8888888888888888,
+    "recall": 0.8888888888888888,
+    "f1-score": 0.8888888888888888,
+    "support": 9,
+    "confused_with": {
+      "provide_dates": 1
+    }
+  },
+  "ask_hotel": {
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1-score": 0.6666666666666666,
+    "support": 6,
+    "confused_with": {
+      "help": 1,
+      "ask_transport": 1
+    }
+  },
+  "ask_carbon": {
+    "precision": 0.8,
+    "recall": 0.6666666666666666,
+    "f1-score": 0.7272727272727272,
+    "support": 6,
+    "confused_with": {
+      "provide_sustainability_preference": 1,
+      "ask_activities": 1
+    }
+  },
+  "provide_destination": {
+    "precision": 0.3333333333333333,
+    "recall": 0.4,
+    "f1-score": 0.3636363636363636,
+    "support": 10,
+    "confused_with": {
+      "ask_transport": 2,
+      "ask_activities": 1
+    }
+  },
+  "provide_sustainability_preference": {
+    "precision": 0.5833333333333334,
+    "recall": 0.7,
+    "f1-score": 0.6363636363636365,
+    "support": 10,
+    "confused_with": {
+      "request_recommendation": 1,
+      "ask_carbon": 1
+    }
+  },
+  "greet": {
+    "precision": 0.4375,
+    "recall": 0.875,
+    "f1-score": 0.5833333333333334,
+    "support": 8,
+    "confused_with": {
+      "affirm": 1
+    }
+  },
+  "provide_departure": {
+    "precision": 0.75,
+    "recall": 0.6,
+    "f1-score": 0.6666666666666665,
+    "support": 10,
+    "confused_with": {
+      "provide_destination": 2,
+      "affirm": 1
+    }
+  },
+  "request_human": {
+    "precision": 1.0,
+    "recall": 0.3333333333333333,
+    "f1-score": 0.5,
+    "support": 6,
+    "confused_with": {
+      "provide_destination": 2,
+      "ask_transport": 1
+    }
+  },
+  "affirm": {
+    "precision": 0.3,
+    "recall": 0.23076923076923078,
+    "f1-score": 0.2608695652173913,
+    "support": 13,
+    "confused_with": {
+      "greet": 4,
+      "deny": 3
+    }
+  },
+  "ask_transport": {
+    "precision": 0.6774193548387096,
+    "recall": 0.84,
+    "f1-score": 0.75,
+    "support": 25,
+    "confused_with": {
+      "request_recommendation": 1,
+      "provide_sustainability_preference": 1
+    }
+  },
+  "request_recommendation": {
+    "precision": 0.5,
+    "recall": 0.42857142857142855,
+    "f1-score": 0.4615384615384615,
+    "support": 7,
+    "confused_with": {
+      "ask_activities": 2,
+      "ask_transport": 2
+    }
+  },
+  "accuracy": 0.5828877005347594,
+  "macro avg": {
+    "precision": 0.5614602009451206,
+    "recall": 0.5132174653691681,
+    "f1-score": 0.515647112989698,
+    "support": 187
+  },
+  "weighted avg": {
+    "precision": 0.5963138714171197,
+    "recall": 0.5828877005347594,
+    "f1-score": 0.5733800352744934,
+    "support": 187
+  },
+  "micro avg": {
+    "precision": 0.5828877005347594,
+    "recall": 0.5828877005347594,
+    "f1-score": 0.5828877005347594,
+    "support": 187
+  }
+}
