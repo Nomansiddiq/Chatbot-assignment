@@ -1,5 +1,11 @@
 $ErrorActionPreference = "Stop"
 
+Write-Host "=== Phase 6: Environment check ===" -ForegroundColor Cyan
+python -m pytest --version
+if ($LASTEXITCODE -ne 0) {
+    throw "pytest is not available in the active Python environment. Run: python -m pip install -r requirements-dev.txt"
+}
+
 Write-Host "=== Phase 6: Rasa validation ===" -ForegroundColor Cyan
 
 rasa data validate
@@ -9,8 +15,12 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host "=== Phase 6: Python regression tests ===" -ForegroundColor Cyan
-pytest
-if ($LASTEXITCODE -ne 0) { throw "Pytest failed." }
+
+python -m pytest
+
+if ($LASTEXITCODE -ne 0) {
+    throw "Pytest failed."
+}
 
 Write-Host "=== Phase 6: Fresh model training ===" -ForegroundColor Cyan
 
