@@ -1,10 +1,11 @@
+import os
 import uuid
 import requests
 import streamlit as st
 from datetime import date
 
-RASA_URL = "http://127.0.0.1:5005"
-FLIGHT_API_URL = "http://127.0.0.1:8000"
+RASA_URL = os.getenv("RASA_URL", "http://127.0.0.1:5005").rstrip("/")
+FLIGHT_API_URL = os.getenv("FLIGHT_API_URL", "http://127.0.0.1:8000").rstrip("/")
 
 st.set_page_config(page_title="EcoTravel Advisor", page_icon="🌱", layout="wide", initial_sidebar_state="expanded")
 
