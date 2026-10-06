@@ -1,0 +1,8 @@
+# Runtime dependencies for the Phase 7 Docker deployment.
+# Rasa 3.6.x is kept pinned for compatibility with the existing project.
+rasa==3.6.20
+rasa-sdk==3.6.2
+fastapi
+uvicorn[standard]
+requests
+streamlit
